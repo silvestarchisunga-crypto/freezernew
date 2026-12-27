@@ -4,7 +4,7 @@
 // `config.X` exactly as before and automatically become multi-session aware.
 const fs = require('fs');
 const path = require('path');
-try { if (fs.existsSync(path.join(__dirname, '.env'))) require('dotenv').config({ path: path.join(__dirname, '.env') }); } catch {}
+try { if (fs.existsSync(path.join(__dirname, '.env'))) require('dotenv').config({ path: path.join(__dirname, '.env'), override: true }); } catch {}
 const ctx = require('./lib/context');
 
 const env = (k, d) => (process.env[k] !== undefined && process.env[k] !== '' ? process.env[k] : d);

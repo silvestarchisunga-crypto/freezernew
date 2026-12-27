@@ -58,7 +58,7 @@ cmd({
         });
 
         // Construct Menu String
-        let menu = `╭══〘 *${monospace(config.BOT_NAME || 'FREEZER-MD')}* 〙══⊷
+        let menu = `╭══〘 *${monospace(config.BOT_NAME || 'SILVER-MD')}* 〙══⊷
 ┃❍ *Mode:* ${monospace(mode)}
 ┃❍ *User:* ${monospace(userName)}
 ┃❍ *Plugins:* ${monospace(totalCommands)}
@@ -78,7 +78,7 @@ cmd({
             menu += `╰━━━━━━━━━━━━━━━━━⊷`;
         }
 
-        menu += `\n\n> *${config.BOT_NAME || 'FREEZER-MD'}* © 2026 🇰🇪`;
+        menu += `\n\n> *${config.BOT_NAME || 'SILVER-MD'}* © 2026 🇹🇿`;
 
         // Efficient Send
         await conn.sendMessage(from, {
@@ -88,10 +88,10 @@ cmd({
                 mentionedJid: [sender],
                 forwardingScore: 1,
                 externalAdReply: {
-                    title: 'FREEZEER MD V2 ADVANCED',
-                    body: 'FREEEZER TECH',
+                    title: "SILVER MD V2 ADVANCED",
+        body: "Silvester Tech",
                     thumbnail: menuImageBuffer,
-                    sourceUrl: 'https://whatsapp.com/channel/0029VbEBaJfLikgER6RBL11X',
+                    sourceUrl: "https://whatsapp.com/channel/0029VbC40uK8qIzrQNipVI1g",
                     mediaType: 1,
                     renderLargerThumbnail: true
                 }

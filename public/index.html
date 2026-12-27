@@ -1,487 +1,261 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#9bd8ff">
-<title>FREEEZER MD · Link your WhatsApp</title>
-
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SILVER MD — Pairing Page</title>
 <style>
-:root {
-  --bg: #a9ddfa;
-  --card: rgba(255,255,255,.23);
-  --fg: #102e4b;
-  --mut: #496b87;
-  --acc: #299ce9;
-  --ok: #19b978;
-  --bad: #ff646e;
-  --line: rgba(255,255,255,.48);
-  --shadow: 0 12px 40px rgba(23,83,130,.15);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html {
-  min-height: 100%;
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  background:
-    linear-gradient(145deg, rgba(115,193,247,.42), rgba(222,244,255,.35)),
-    url('https://i.ibb.co/hJCNNHMh/5185b12441e384deb8ab12d1686e6705.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  color: var(--fg);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  padding: max(28px, env(safe-area-inset-top)) 18px
-           max(28px, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  position: relative;
-  overflow-x: hidden;
-}
-
-/* Soft blue atmosphere */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background:
-    linear-gradient(180deg,
-      rgba(210,239,255,.34),
-      rgba(105,180,235,.18),
-      rgba(225,245,255,.34));
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* Glass cards */
-.card {
-  width: 100%;
-  max-width: 440px;
-  position: relative;
-  overflow: hidden;
-  padding: 26px 23px;
-  border-radius: 28px;
-  background: rgba(255,255,255,.34);
-  border: 1px solid rgba(255,255,255,.65);
-  backdrop-filter: blur(28px) saturate(175%);
-  -webkit-backdrop-filter: blur(28px) saturate(175%);
-  box-shadow:
-    0 15px 45px rgba(35,104,158,.15),
-    inset 0 1px 1px rgba(255,255,255,.65);
-  animation: appear .65s ease both;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 12%;
-  width: 76%;
-  height: 1px;
-  background: rgba(255,255,255,.9);
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-h1 {
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: -.7px;
-  color: #123b60;
-  margin-bottom: 8px;
-}
-
-p.s {
-  color: var(--mut);
-  font-size: .91rem;
-  line-height: 1.55;
-  margin-bottom: 20px;
-}
-
-input {
-  width: 100%;
-  padding: 15px 16px;
-  border-radius: 16px;
-  border: 1px solid rgba(255,255,255,.8);
-  background: rgba(255,255,255,.48);
-  color: #153d60;
-  font-size: 1rem;
-  font-family: inherit;
-  margin-bottom: 13px;
-  outline: none;
-  transition: .25s ease;
-  box-shadow: inset 0 2px 5px rgba(36,112,165,.04);
-}
-
-input::placeholder {
-  color: #7392aa;
-}
-
-input:focus {
-  border-color: #48aef1;
-  background: rgba(255,255,255,.75);
-  box-shadow: 0 0 0 4px rgba(41,156,233,.13);
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid rgba(255,255,255,.38);
-  border-radius: 16px;
-  background: linear-gradient(135deg, #53baff, #2189dc);
-  color: white;
-  font-weight: 750;
-  font-size: 1rem;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow:
-    0 7px 18px rgba(35,139,216,.25),
-    inset 0 1px 1px rgba(255,255,255,.5);
-  transition: transform .2s ease, filter .2s ease;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-
-button.sm {
-  width: auto;
-  padding: 8px 12px;
-  font-size: .76rem;
-  margin-left: 4px;
-  border-radius: 10px;
-  background: rgba(255,255,255,.48);
-  border: 1px solid rgba(255,255,255,.75);
-  color: #16466b;
-  box-shadow: none;
-}
-
-#code {
-  font-size: 2.2rem;
-  letter-spacing: .2em;
-  text-align: center;
-  margin: 20px 0 7px;
-  font-weight: 850;
-  color: #087cbe;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 12px rgba(41,156,233,.15);
-  word-break: break-word;
-}
-
-#msg {
-  font-size: .88rem;
-  text-align: center;
-  color: #416783;
-  min-height: 1.5em;
-  line-height: 1.5;
-}
-
-ol {
-  padding-left: 22px;
-  color: #345c79;
-  font-size: .87rem;
-  line-height: 1.9;
-  margin-top: 21px;
-}
-
-ol li {
-  padding-left: 3px;
-}
-
-ol b {
-  color: #146da8;
-}
-
-details summary {
-  cursor: pointer;
-  color: #16466b;
-  font-size: .96rem;
-  font-weight: 750;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-details summary::-webkit-details-marker {
-  display: none;
-}
-
-details summary::after {
-  content: "+";
-  font-size: 1.35rem;
-  color: #258fd5;
-  font-weight: 400;
-}
-
-details[open] summary::after {
-  content: "−";
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 0;
-  border-top: 1px solid rgba(255,255,255,.6);
-  font-size: .83rem;
-  color: #214b6c;
-}
-
-.row > span {
-  min-width: 0;
-}
-
-.row > span:first-child {
-  overflow-wrap: anywhere;
-}
-
-.dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-right: 7px;
-  background: var(--bad);
-  box-shadow: 0 0 8px rgba(255,100,110,.35);
-}
-
-.dot.open {
-  background: var(--ok);
-  box-shadow: 0 0 8px rgba(25,185,120,.4);
-}
-
-#sum {
-  line-height: 1.6;
-}
-
-#list {
-  margin-top: 8px;
-}
-
-#adm input {
-  margin-top: 15px;
-}
-
-@media(max-width:380px) {
-  body {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .card {
-    padding: 22px 17px;
-    border-radius: 23px;
-  }
-
-  #code {
-    font-size: 1.8rem;
-  }
-
-  .row {
-    font-size: .76rem;
-  }
-
-  button.sm {
-    padding: 7px 8px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#eef2f6;background:radial-gradient(circle at 86% 6%,rgba(16,185,129,.22),transparent 30%),radial-gradient(circle at 10% 92%,rgba(148,163,184,.14),transparent 36%),linear-gradient(180deg,#030605,#07100c 48%,#020403);background-attachment:fixed;padding:14px 12px 90px;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.05) 45%,transparent 55%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:100% 100%,26px 26px;opacity:.7}
+.wrap{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:rgba(12,18,16,.78);border:1px solid rgba(255,255,255,.14);font-size:11px;color:#d7e0ea;backdrop-filter:blur(10px)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981}
+.pill.offline .dot{background:#f59e0b}
+.hero{text-align:center;margin:6px 0 18px}
+.logo-wrap{position:relative;width:88px;height:88px;margin:0 auto 8px}
+.logo{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff,#cfd8e3 28%,#64748b 58%,#1e293b);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 14px 40px rgba(0,0,0,.65),0 0 30px rgba(16,185,129,.25)}
+.logo svg{width:68px;height:68px}
+.logo-wa{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#0b1210;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.logo-wa svg{width:18px;height:18px}
+.brand-title{font-size:38px;font-weight:900;letter-spacing:2px;line-height:1;background:linear-gradient(180deg,#fff,#e2e8f0 38%,#7c8797 54%,#f8fafc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub-pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 16px;border-radius:999px;background:rgba(12,18,16,.82);border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:800;color:#f1f5f9}
+.tagline{margin-top:12px;font-size:13px;color:#aab6c5;line-height:1.55}
+.main-card{background:rgba(18,24,22,.72);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1);display:grid;grid-template-columns:1.12fr .88fr;gap:14px}
+@media(max-width:620px){.main-card{grid-template-columns:1fr}.brand-title{font-size:32px}}
+.kicker{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.7px;color:#cbd5e1;padding:4px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);margin-bottom:8px}
+.pane-title{font-size:25px;font-weight:800;color:#f8fafc}
+.pane-desc{font-size:12.5px;color:#94a3b8;margin:6px 0 14px;line-height:1.5}
+.phone-label-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px}
+.phone-label-row .lbl{color:#e2e8f0;font-weight:700}
+.phone-label-row .eg{color:#7c8da3;font-size:10.5px}
+.phone-wrap{display:flex;align-items:center;background:rgba(5,10,8,.92);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px 8px;gap:6px}
+.cc-box{display:flex;align-items:center;gap:4px;padding:7px 8px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:12.5px;font-weight:800;color:#f1f5f9}
+.cc-box select{background:transparent;border:0;color:#f1f5f9;font-weight:800;font-size:12.5px;outline:none}
+.cc-box select option{background:#0b1210;color:#fff}
+#phone{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#f8fafc;font-size:14.5px;font-weight:600;padding:7px 4px}
+#phone::placeholder{color:#64748b}
+.wa-inline{width:26px;height:26px;flex-shrink:0}
+.hint{font-size:10.5px;color:#8292a6;margin-top:6px}
+.pair-btn{margin-top:13px;width:100%;border:0;border-radius:12px;cursor:pointer;padding:13px 14px;font-size:15px;font-weight:900;color:#05100b;background:linear-gradient(135deg,#fff,#cbd5e1 30%,#64748b 50%,#e2e8f0 68%,#94a3b8);box-shadow:0 10px 26px rgba(148,163,184,.25),0 0 24px rgba(16,185,129,.28)}
+.pair-btn:disabled{opacity:.6;cursor:wait}
+.trust-row{display:flex;justify-content:space-between;gap:6px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.09)}
+.trust-item{display:flex;align-items:center;gap:6px;font-size:10px;color:#94a3b8}
+.trust-item b{display:block;color:#e2e8f0;font-size:10.5px}
+.trust-item svg{width:16px;height:16px;flex-shrink:0}
+.code-panel{height:100%;background:rgba(5,10,8,.66);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 11px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.wa-circle{width:42px;height:42px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(37,211,102,.28),rgba(16,185,129,.08));border:1px solid rgba(37,211,102,.6)}
+.wa-circle svg{width:23px;height:23px}
+.code-title{font-size:14.5px;font-weight:800;color:#f8fafc}
+.code-sub{font-size:10.5px;color:#94a3b8;margin-top:2px}
+.code-box-dashed{margin:11px 0 8px;padding:18px 6px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.02);min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.code-grid{display:flex;align-items:center;justify-content:center;gap:4px}
+.code-box{width:21px;height:30px;border-radius:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#6b7a8f;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.code-box.filled{color:#ecfdf5;border-color:rgba(52,211,153,.85);background:rgba(16,185,129,.18)}
+.code-sep{color:#475569;font-weight:900}
+.code-status{font-size:10px;color:#9fb0c5}
+.timer{font-size:9.5px;color:#8292a6;margin-bottom:8px}
+.copy-btn{width:100%;padding:8px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd5e1;font-weight:700;font-size:11px;cursor:pointer}
+.copy-btn:disabled{opacity:.45}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step-card{position:relative;background:rgba(14,20,18,.7);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 11px 11px;text-align:center}
+.step-num{position:absolute;top:8px;left:8px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#34d399;background:rgba(16,185,129,.15);border:1px solid rgba(52,211,153,.45)}
+.step-icon{width:26px;height:26px;margin:4px auto 6px}
+.step-card h4{font-size:12px;color:#f1f5f9;margin-bottom:4px}
+.step-card p{font-size:9.8px;color:#8b9bb0;line-height:1.4}
+footer{text-align:center;margin-top:16px;font-size:10.5px;color:#8292a6}
+.footer-links{display:flex;justify-content:center;gap:14px;margin-top:8px;font-size:11px}
+.footer-links a{color:#a8b8cc;text-decoration:none}
+.silver-wa-fab{position:fixed;right:14px;bottom:14px;z-index:99999;display:flex;align-items:center;gap:7px;background:#25D366;color:#fff!important;text-decoration:none;padding:9px 13px;border-radius:999px;font-weight:800;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.silver-wa-fab svg{width:18px;height:18px;fill:#fff}
+.admin-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:14px}
+.admin-modal.open{display:flex}
+.admin-box{width:100%;max-width:420px;background:#0b1210;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px;color:#e2e8f0}
+.admin-box h3{font-size:16px;margin-bottom:8px;color:#34d399}
+.admin-box input{width:100%;padding:9px 10px;margin:6px 0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#050807;color:#fff;font-size:12px}
+.admin-box button{padding:9px 12px;border:0;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);color:#04100b;font-weight:800;cursor:pointer}
+.admin-out{margin-top:10px;max-height:180px;overflow:auto;font-size:11px;background:#050807;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.1);white-space:pre-wrap}
 </style>
 </head>
-
 <body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="pill">🌐 v2.0.0 &nbsp;👑 Premium</div>
+    <div class="pill" id="statusPill"><span class="dot"></span> Bot Online</div>
+  </div>
 
-<div class="card">
-  <h1>Link your WhatsApp</h1>
-  <p class="s">
-    Get your own bot in under a minute.
-    Enter your number with country code, no "+".
-  </p>
-
-  <input id="num" inputmode="numeric"
-    placeholder="254712345678" autocomplete="tel">
-
-  <button id="go">Get pairing code</button>
-
-  <div id="code"></div>
-  <div id="msg"></div>
-
-  <ol>
-    <li>Open WhatsApp → <b>Linked devices</b></li>
-    <li>Tap <b>Link with phone number instead</b></li>
-    <li>Enter the code above</li>
-  </ol>
-</div>
-
-<div class="card">
-  <details id="adm">
-    <summary>Admin dashboard</summary>
-
-    <input id="tok" type="password" placeholder="Admin token"
-      style="margin-top:15px">
-
-    <button id="load">Load sessions</button>
-
-    <div id="sum"
-      style="margin:12px 0 4px;color:var(--mut);font-size:.85rem">
+  <div class="hero">
+    <div class="logo-wrap">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" fill="none">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#cbd5e1"/><stop offset="55%" stop-color="#64748b"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient></defs>
+          <circle cx="32" cy="32" r="27" stroke="url(#g)" stroke-width="4"/>
+          <path d="M42 21c-3-3-7-4-11-4-7 0-12 4-12 10 0 5 4 8 10 9l5 1c3 .6 5 1.8 5 4 0 2.6-3 4.5-7 4.5-4 0-7-1.4-10-4" stroke="url(#g)" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-wa"><svg viewBox="0 0 32 32" fill="#25D366"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.4 1.8 6.3L4 29l7.9-1.7c1.8 1 3.9 1.6 6.1 1.6h.1c6.6 0 12-5.4 12-12S22.6 3 16 3z"/></svg></div>
     </div>
+    <div class="brand-title">SILVER MD</div>
+    <div class="brand-sub-pill">🔗 Pairing Page</div>
+    <div class="tagline">Link your WhatsApp account to SILVER MD Bot in seconds.<br/>Fast, secure &amp; reliable.</div>
+  </div>
 
-    <div id="list"></div>
-  </details>
+  <div class="main-card">
+    <div class="left-pane">
+      <div class="kicker">🔗 WHATSAPP PAIRING</div>
+      <div class="pane-title">Pair Your Device</div>
+      <div class="pane-desc">Enter your WhatsApp number below and get your unique pairing code instantly.</div>
+      <div class="phone-label-row"><span class="lbl">📱 Phone Number</span><span class="eg">e.g. 255712345678</span></div>
+      <div class="phone-wrap">
+        <div class="cc-box"><span>🇹🇿</span><select id="cc"><option value="255" selected>+255</option><option value="254">+254</option><option value="256">+256</option></select></div>
+        <input id="phone" type="tel" inputmode="numeric" placeholder="712 345 678"/>
+        <svg class="wa-inline" viewBox="0 0 32 32" fill="#25D366"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.4 1.8 6.3L4 29l7.9-1.7c1.8 1 3.9 1.6 6.1 1.6h.1c6.6 0 12-5.4 12-12S22.6 3 16 3z"/></svg>
+      </div>
+      <div class="hint">ⓘ Enter number without + or spaces.</div>
+      <button class="pair-btn" id="pairBtn">🔗 Pair Now →</button>
+      <div class="trust-row">
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/></svg><div><b>Secure</b>End-to-end</div></div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><div><b>Fast</b>Instant Code</div></div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/></svg><div><b>Private</b>Your data stays safe</div></div>
+      </div>
+    </div>
+    <div class="right-pane">
+      <div class="code-panel">
+        <div class="wa-circle"><svg viewBox="0 0 32 32" fill="#25D366"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.4 1.8 6.3L4 29l7.9-1.7c1.8 1 3.9 1.6 6.1 1.6h.1c6.6 0 12-5.4 12-12S22.6 3 16 3z"/></svg></div>
+        <div class="code-title">Your Pairing Code</div>
+        <div class="code-sub">Your code will appear here</div>
+        <div class="code-box-dashed">
+          <div class="code-grid" id="codeGrid"></div>
+          <div class="code-status" id="codeStatus">Waiting for number...</div>
+        </div>
+        <div class="timer" id="timer">🕒 Code expires in 30 seconds after generation.</div>
+        <button class="copy-btn" id="copyBtn" disabled>📋 Copy Code</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step-card"><div class="step-num">1</div><h4>Enter Number</h4><p>Type your active WhatsApp number with country code.</p></div>
+    <div class="step-card"><div class="step-num">2</div><h4>Get Code</h4><p>Tap Pair Now and receive your 8-digit pairing code.</p></div>
+    <div class="step-card"><div class="step-num">3</div><h4>Link on WhatsApp</h4><p>Settings &gt; Linked Devices &gt; Link with Pair Code.</p></div>
+  </div>
+
+  <footer>
+    <div>🟢 SILVER MD © 2025 — Powered by Baileys • WhatsApp Bot</div>
+    <div class="footer-links">
+      <a href="https://github.com/" target="_blank">GitHub</a>
+      <a href="https://t.me/" target="_blank">Telegram</a>
+      <a href="https://wa.me/255745555542" target="_blank">Support</a>
+    </div>
+  </footer>
 </div>
 
+<a class="silver-wa-fab" href="https://wa.me/255745555542?text=Habari%20Silvester%20Tech%2C%20nahitaji%20msaada%20kwenye%20SILVER%20MD" target="_blank">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.4 1.8 6.3L4 29l7.9-1.7c1.8 1 3.9 1.6 6.1 1.6h.1c6.6 0 12-5.4 12-12S22.6 3 16 3z"/></svg>
+  <span>Msaada: 0745 555 542</span>
+</a>
+
+<div class="admin-modal" id="adminModal">
+  <div class="admin-box">
+    <h3>🛡️ SILVER MD Admin</h3>
+    <input id="adminToken" type="password" placeholder="ADMIN_TOKEN"/>
+    <button id="adminLoad">Load Sessions</button>
+    <button id="adminClose" style="background:#334155;color:#fff;margin-left:6px">Close</button>
+    <div class="admin-out" id="adminOut">—</div>
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)">
+      <div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:6px">⚙️ Bot Mode</div>
+      <button id="setPublicBtn">🌍 Public</button>
+      <button id="setPrivateBtn" style="background:#334155;color:#fff;margin-left:6px">🔒 Private</button>
+      <div id="modeResult" style="font-size:11px;color:#94a3b8;margin-top:6px"></div>
+    </div>
+  </div>
+</div>
 <script>
-const $=id=>document.getElementById(id);
+(function(){
+  const $=s=>document.querySelector(s);
+  const phoneInput=$('#phone'),ccSelect=$('#cc'),pairBtn=$('#pairBtn'),codeGrid=$('#codeGrid'),codeStatus=$('#codeStatus'),copyBtn=$('#copyBtn'),timerEl=$('#timer'),statusPill=$('#statusPill'),adminModal=$('#adminModal');
+  let currentCode='',expireTimer=null;
 
-$('go').onclick=async()=>{
-  const number=$('num').value.replace(/\D/g,'');
-  if(number.length<8){
-    $('msg').textContent='Enter a valid number.';
-    return
+  function normalizeNumber(raw){
+    let d=String(raw||'').replace(/\D/g,'');
+    if(!d)return '';
+    const cc=(ccSelect.value||'255').replace(/\D/g,'');
+    if(d.startsWith('0'))d=cc+d.slice(1);
+    else if(d.length===9&&/^[67]/.test(d))d=cc+d;
+    return d;
   }
-
-  $('go').disabled=true;
-  $('code').textContent='';
-  $('msg').textContent='Requesting code…';
-
-  try{
-    const r=await fetch('/api/pair',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({number})
+  function renderCode(code){
+    currentCode=String(code||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+    const chars=currentCode.padEnd(8,' ').slice(0,8).split('');
+    codeGrid.innerHTML='';
+    chars.forEach((ch,i)=>{
+      if(i===4){const sep=document.createElement('span');sep.className='code-sep';sep.textContent='–';codeGrid.appendChild(sep);}
+      const b=document.createElement('span');b.className='code-box'+(ch.trim()?' filled':'');b.textContent=ch.trim()?ch:'–';codeGrid.appendChild(b);
     });
-
-    const d=await r.json();
-
-    if(d.code){
-      $('code').textContent=d.code;
-      $('msg').textContent='Enter this code in WhatsApp within a minute.';
-      poll(number)
+    copyBtn.disabled=!currentCode;
+    codeStatus.textContent=currentCode.length>=6?'Enter this code in WhatsApp within 30 seconds.':'Waiting for number...';
+    if(currentCode.length>=6)startExpire();
+  }
+  function startExpire(){
+    clearInterval(expireTimer);let sec=30;
+    timerEl.textContent='🕒 Code expires in '+sec+' seconds after generation.';
+    expireTimer=setInterval(()=>{sec--;timerEl.textContent=sec<=0?'🕒 Code expired. Generate a new one.':'🕒 Code expires in '+sec+' seconds after generation.';if(sec<=0)clearInterval(expireTimer);},1000);
+  }
+  function extractCode(data){
+    if(!data)return '';
+    if(typeof data==='string')return data.trim();
+    return String(data.code||data.pairingCode||data.pairCode||data.pair_code||(data.data&&(data.data.code||data.data.pairingCode))||(data.result&&data.result.code)||'').trim();
+  }
+  async function tryRequest(attempts){
+    let lastErr=null;
+    for(const a of attempts){
+      try{
+        const res=await fetch(a.url,{method:a.method,headers:a.body?{'Content-Type':'application/json'}:{},body:a.body?JSON.stringify(a.body):undefined});
+        const text=await res.text();let data;try{data=JSON.parse(text)}catch{data={raw:text}}
+        if(res.ok)return{ok:true,data};lastErr=new Error(data.error||data.message||('HTTP '+res.status));
+      }catch(e){lastErr=e}
     }
-    else $('msg').textContent=d.error||('Status: '+d.status)
-
+    return{ok:false,error:lastErr?lastErr.message:'Request failed'};
   }
-  catch(e){
-    $('msg').textContent='Network error, try again.'
-  }
-
-  $('go').disabled=false
-};
-
-function poll(number){
-  let n=0;
-
-  const t=setInterval(async()=>{
-    n++;
-
-    try{
-      const d=await (await fetch('/status?number='+number)).json();
-
-      if(d.isConnected){
-        clearInterval(t);
-        $('code').textContent='✅';
-        $('msg').textContent='Connected! Check your WhatsApp “Message yourself” chat.'
-      }
-    }catch{}
-
-    if(n>60)clearInterval(t)
-
-  },3000)
-}
-
-async function api(path,method='GET'){
-  const r=await fetch(path,{
-    method,
-    headers:{'x-admin-token':$('tok').value}
+  pairBtn.addEventListener('click',async()=>{
+    const num=normalizeNumber(phoneInput.value);
+    if(num.length<10){codeStatus.textContent='Enter a valid number with country code.';return;}
+    pairBtn.disabled=true;pairBtn.textContent='⏳ Pairing...';codeStatus.textContent='Requesting pairing code...';
+    const res=await tryRequest([
+      {url:'/code',method:'POST',body:{number:num}},{url:'/code',method:'POST',body:{phone:num}},
+      {url:'/pair',method:'POST',body:{number:num}},{url:'/pair',method:'POST',body:{phone:num}},
+      {url:'/code?number='+encodeURIComponent(num),method:'GET'},{url:'/pair?number='+encodeURIComponent(num),method:'GET'}
+    ]);
+    pairBtn.disabled=false;pairBtn.textContent='🔗 Pair Now →';
+    if(res.ok){const code=extractCode(res.data);if(code){renderCode(code);return;}}
+    codeStatus.textContent='Pairing failed. Contact WhatsApp 0745 555 542.';renderCode('');
   });
-  return r.json()
-}
-
-async function load(){
-  const d=await api('/api/sessions');
-
-  if(d.error){
-    $('sum').textContent=d.error;
-    $('list').innerHTML='';
-    return
+  copyBtn.addEventListener('click',async()=>{
+    if(!currentCode)return;
+    const formatted=currentCode.length===8?currentCode.slice(0,4)+'-'+currentCode.slice(4):currentCode;
+    try{await navigator.clipboard.writeText(formatted);copyBtn.textContent='✅ Copied';setTimeout(()=>copyBtn.textContent='📋 Copy Code',1500);}catch{prompt('Copy:',formatted);}
+  });
+  (async()=>{try{const r=await fetch('/ping');if(r.ok)return}catch{}try{const r2=await fetch('/status');if(r2.ok)return}catch{}statusPill.classList.add('offline');statusPill.innerHTML='<span class="dot"></span> Bot Offline';})();
+  if(new URLSearchParams(location.search).get('admin')==='1')adminModal.classList.add('open');
+  $('#adminClose').addEventListener('click',()=>adminModal.classList.remove('open'));
+  $('#adminLoad').addEventListener('click',async()=>{
+    const token=$('#adminToken').value.trim(),out=$('#adminOut');
+    if(!token){out.textContent='Enter ADMIN_TOKEN first.';return;}
+    out.textContent='Loading...';
+    try{const res=await fetch('/admin/sessions?token='+encodeURIComponent(token),{headers:{'x-admin-token':token}});out.textContent=res.ok?await res.text():'HTTP '+res.status;}catch(e){out.textContent='Error: '+e.message;}
+  });
+  async function updateBotMode(mode){
+    const token=$('#adminToken').value.trim(),resEl=$('#modeResult');
+    if(!token){resEl.textContent='Enter ADMIN_TOKEN first.';return;}
+    resEl.textContent='Updating...';
+    try{const r=await fetch('/admin/mode',{method:'POST',headers:{'Content-Type':'application/json','x-admin-token':token},body:JSON.stringify({mode,token})});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);resEl.textContent='✅ Mode set to '+d.mode;}catch(e){resEl.textContent='❌ '+e.message;}
   }
-
-  const s=d.summary;
-
-  $('sum').textContent=
-    `${s.connected}/${s.total} connected · max ${s.max} · ${s.memoryMB} MB RAM`;
-
-  $('list').innerHTML=d.sessions.map(x=>`
-    <div class="row">
-      <span>
-        <span class="dot ${x.status==='open'?'open':''}"></span>
-        ${x.number}
-        <small style="color:var(--mut)">${x.status}</small>
-      </span>
-
-      <span>
-        <button class="sm" data-a="restart" data-n="${x.number}">restart</button>
-        <button class="sm" data-a="del" data-n="${x.number}">logout</button>
-      </span>
-    </div>
-  `).join('')||'<p class="s">No sessions yet.</p>'
-}
-
-$('load').onclick=load;
-
-$('list').onclick=async e=>{
-  const b=e.target.closest('button');
-  if(!b)return;
-
-  const n=b.dataset.n;
-
-  if(b.dataset.a==='del'){
-    if(!confirm('Log out and delete '+n+'?'))return;
-    await api('/api/sessions/'+n,'DELETE')
-  }
-  else await api('/api/sessions/'+n+'/restart','POST');
-
-  setTimeout(load,800)
-};
+  $('#setPublicBtn').addEventListener('click',()=>updateBotMode('public'));
+  $('#setPrivateBtn').addEventListener('click',()=>updateBotMode('private'));
+  renderCode('');
+})();
 </script>
-
 </body>
 </html>
