@@ -20,7 +20,7 @@ let ready = false;
     // 1) web server first, so the host's health check passes while the database connects
     const app = require('./lib/server').create({ isReady: () => ready });
     const listen = () => new Promise((resolve) => {
-        const srv = app.listen(config.PORT, "0.0.0.0", () => { log.info(`web on :${config.PORT}  (pairing page: / )`); resolve(srv); });
+        const srv = app.listen(config.PORT, "0.0.0.0", "0.0.0.0", () => { log.info(`web on :${config.PORT}  (pairing page: / )`); resolve(srv); });
         srv.on('error', (e) => { log.error('web server error: ' + e.message); setTimeout(() => { try { srv.close(); } catch {} listen().then(resolve); }, 3000); });
         srv.keepAliveTimeout = 65_000; srv.headersTimeout = 70_000;
     });
