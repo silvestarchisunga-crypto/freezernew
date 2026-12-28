@@ -4,3 +4,5 @@ sessions/
 auth_info_baileys/
 session/
 *.log
+.env*
+.env.backup
