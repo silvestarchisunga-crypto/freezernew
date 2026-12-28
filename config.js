@@ -83,7 +83,7 @@ const base = {
     // infrastructure (global only)
     DATABASE_URL: env('DATABASE_URL', env('SUPABASE_DB_URL', '')),   // PostgreSQL / Supabase (preferred)
     MONGODB_URI: env('MONGODB_URI', ''),
-    PORT: Number(env('PORT', 8000)),
+    PORT: Number(process.env.PORT || 8000), 8000)),
     MAX_SESSIONS: Number(env('MAX_SESSIONS', 50)),
     ADMIN_TOKEN: env('ADMIN_TOKEN', ''),
     PUBLIC_PAIRING: bool('PUBLIC_PAIRING', 'true'),

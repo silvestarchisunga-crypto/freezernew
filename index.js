@@ -1,3 +1,6 @@
+// CLOUD_SAFE_HANDLER
+process.on("unhandledRejection", e => console.log("Ignored rejection:", e?.message || e));
+process.on("uncaughtException", e => console.log("Ignored exception:", e?.message || e));
 const config = require('./config');
 const db = require('./lib/db');
 const kv = require('./lib/kv');

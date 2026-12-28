@@ -1,6 +1,7 @@
 node_modules
 sessions
-data/store
-temp
-.git
+auth_info_baileys
+session
 .env
+.env.*
+*.log
