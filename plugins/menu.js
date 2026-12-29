@@ -1,5 +1,5 @@
 const config = require('../config');
-const { cmd } = require('../command');
+const { cmd, commands } = require('../command');
 
 cmd({
   pattern: "menu",
@@ -21,12 +21,13 @@ cmd({
   let menu = '';
   menu += '*╭┈───〔 ' + botName + ' 〕┈───⊷*\n';
   menu += '*├✦ Owner:* ' + ownerName + '\n';
-  menu += '*├✦ Commands:* 100+\n';
+  menu += '*├✦ Commands:* ' + commands.length + '\n';
   menu += '*├✦ Runtime:* ' + h + 'h ' + mn + 'm ' + sc + 's\n';
   menu += '*├✦ Prefix:* ' + prefix + '\n';
   menu += '*├✦ Mode:* ' + mode + '\n';
   menu += '*├✦ Version:* ᴜʟᴛʀᴀ\n';
-  menu += '*╰───────────────────⊷*\n\n';
+  menu += '*╰───────────────────⊷*\n';
+  menu += '\u200e'.repeat(4000) + '\n';
 
   menu += '『 MAIN 』\n';
   menu += '╭───────────────────⊷\n';
@@ -101,9 +102,24 @@ cmd({
   menu += '*┋ ⬡ ' + prefix + 'autoonline*\n';
   menu += '╰───────────────────⊷\n\n';
 
-  menu += '📢 *Channel yetu:* ' + channelLink + '\n\n';
   menu += '*╭┈───〔 ' + botName + ' 〕┈───⊷*\n';
   menu += '*╰── © ' + new Date().getFullYear() + ' ' + ownerName + ' 🇹🇿 ──⊷*';
 
-  return reply(menu);
+  let ctxInfo = { forwardingScore: 999, isForwarded: true };
+  try {
+    const meta = await conn.newsletterMetadata('invite', '0029VbC40uK8qIzrQNipVI1g');
+    if (meta?.id) {
+      ctxInfo.forwardedNewsletterMessageInfo = {
+        newsletterJid: meta.id,
+        newsletterName: botName,
+        serverMessageId: 1
+      };
+      console.log('CHANNEL JID:', meta.id);
+    }
+  } catch (e) { console.log('CHANNEL ERR:', e.message); }
+  return conn.sendMessage(from, {
+    image: { url: config.MENU_IMAGE_URL },
+    caption: menu,
+    contextInfo: ctxInfo
+  }, { quoted: mek });
 });
