@@ -2,7 +2,7 @@ const { cmd } = require('../command');
 
 cmd({
     pattern: "uptime",
-    alias: ["runtime", "status"],
+    alias: ["runtime"],
     desc: "Check how long the bot has been running.",
     category: "main",
     filename: __filename
