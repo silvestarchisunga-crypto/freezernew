@@ -9,7 +9,7 @@ const ctx = require('./lib/context');
 
 const env = (k, d) => (process.env[k] !== undefined && process.env[k] !== '' ? process.env[k] : d);
 const bool = (k, d = 'false') => String(env(k, d)).toLowerCase() === 'true' ? 'true' : 'false';
-const owners = String(env('OWNER_NUMBER', '')).split(',').map(s => s.replace(/[^0-9]/g, '')).filter(Boolean);
+const owners = String(env('OWNER_NUMBER', '')).split(',').map(s => { let d = s.replace(/[^0-9]/g, ''); if (/^2550\d{9}$/.test(d)) d = '255' + d.slice(4); else if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); return d; }).filter(Boolean);
 
 const base = {
     // identity
@@ -87,7 +87,7 @@ const base = {
     MAX_SESSIONS: Number(env('MAX_SESSIONS', 50)),
     ADMIN_TOKEN: env('ADMIN_TOKEN', ''),
     PUBLIC_PAIRING: bool('PUBLIC_PAIRING', 'true'),
-    ALLOWED_NUMBERS: String(env('ALLOWED_NUMBERS', '')).split(',').map(s => s.replace(/[^0-9]/g, '')).filter(Boolean),
+    ALLOWED_NUMBERS: String(env('ALLOWED_NUMBERS', '')).split(',').map(s => { let d = s.replace(/[^0-9]/g, ''); if (/^2550\d{9}$/.test(d)) d = '255' + d.slice(4); else if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); return d; }).filter(Boolean),
 
     // AI (any OpenAI-compatible endpoint)
     AI_API_URL: env('AI_API_URL', 'https://api.openai.com/v1/chat/completions'),

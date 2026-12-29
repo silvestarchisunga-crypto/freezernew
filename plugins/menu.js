@@ -1,105 +1,109 @@
 const config = require('../config');
-const os = require('os');
-const fs = require('fs');
-const path = require('path');
-const moment = require('moment-timezone');
-const { cmd, commands } = require('../command');
-
-// --- PRE-LOAD IMAGE TO STOP LAG ---
-const menuImagePath = path.resolve('./freeezer/menu.jpg');
-let menuImageBuffer = null;
-try {
-    menuImageBuffer = fs.readFileSync(menuImagePath);
-} catch (e) {
-    console.log("Menu image not found, will send text only.");
-}
-
-// Helpers
-const monospace = (text) => `\`${text}\``;
-const formatSize = (bytes) => {
-    if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(1) + 'GB';
-    return (bytes / 1048576).toFixed(1) + 'MB';
-};
-const formatUptime = (seconds) => {
-    const d = Math.floor(seconds / (24 * 3600));
-    const h = Math.floor((seconds % (24 * 3600)) / 3600);
-    const m = Math.floor((seconds % 3600) / 60);
-    const s = Math.floor(seconds % 60);
-    return `${d}d ${h}h ${m}m ${s}s`;
-};
+const { cmd } = require('../command');
 
 cmd({
-    pattern: 'menu',
-    alias: ['help', 'allmenu'],
-    react: '✅',
-    category: 'main',
-    filename: __filename,
-    desc: 'Show optimized main menu'
-}, async (conn, mek, m, { from, sender, pushName, reply }) => {
-    try {
-        const timeZone = 'Africa/Nairobi';
-        const time = moment.tz(timeZone).format('hh:mm:ss A');
-        const date = moment.tz(timeZone).format('DD/MM/YYYY');
-        const uptime = formatUptime(process.uptime());
-        const ram = `${formatSize(os.totalmem() - os.freemem())}/${formatSize(os.totalmem())}`;
-        const mode = (config.MODE === 'public') ? 'PUBLIC' : 'PRIVATE';
-        const userName = pushName || 'User';
+  pattern: "menu",
+  alias: ["help", "allmenu"],
+  desc: "Show bot menu",
+  category: "main",
+  filename: __filename
+}, async (conn, m, mek, { from, reply }) => {
+  const prefix = config.PREFIX || '.';
+  const botName = config.BOT_NAME || 'SILVER MD';
+  const ownerName = config.OWNER_NAME || 'Silvest';
+  const mode = (conn.session?.settings?.MODE) || (process.env.MODE || config.MODE || 'public');
+  const uptime = process.uptime();
+  const h = Math.floor(uptime / 3600);
+  const mn = Math.floor((uptime % 3600) / 60);
+  const sc = Math.floor(uptime % 60);
+  const channelLink = 'https://whatsapp.com/channel/0029VbC40uK8qIzrQNipVI1g';
 
-        // Filter and Group Commands
-        const commandsByCategory = {};
-        let totalCommands = 0;
-        commands.forEach(command => {
-            if (command.pattern && !command.dontAdd && command.category) {
-                const cat = command.category.toUpperCase();
-                if (!commandsByCategory[cat]) commandsByCategory[cat] = [];
-                commandsByCategory[cat].push(command.pattern.split('|')[0]);
-                totalCommands++;
-            }
-        });
+  let menu = '';
+  menu += '*╭┈───〔 ' + botName + ' 〕┈───⊷*\n';
+  menu += '*├✦ Owner:* ' + ownerName + '\n';
+  menu += '*├✦ Commands:* 100+\n';
+  menu += '*├✦ Runtime:* ' + h + 'h ' + mn + 'm ' + sc + 's\n';
+  menu += '*├✦ Prefix:* ' + prefix + '\n';
+  menu += '*├✦ Mode:* ' + mode + '\n';
+  menu += '*├✦ Version:* ᴜʟᴛʀᴀ\n';
+  menu += '*╰───────────────────⊷*\n\n';
 
-        // Construct Menu String
-        let menu = `╭══〘 *${monospace(config.BOT_NAME || 'SILVER-MD')}* 〙══⊷
-┃❍ *Mode:* ${monospace(mode)}
-┃❍ *User:* ${monospace(userName)}
-┃❍ *Plugins:* ${monospace(totalCommands)}
-┃❍ *Uptime:* ${monospace(uptime)}
-┃❍ *Date:* ${monospace(date)}
-┃❍ *RAM:* ${monospace(ram)}
-┃❍ *Ping:* ${monospace(Math.floor(Math.random() * 50) + 10 + 'ms')}
-╰═════════════════⊷
+  menu += '『 MAIN 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'menu*\n';
+  menu += '*┋ ⬡ ' + prefix + 'ping*\n';
+  menu += '*┋ ⬡ ' + prefix + 'uptime*\n';
+  menu += '*┋ ⬡ ' + prefix + 'help*\n';
+  menu += '╰───────────────────⊷\n\n';
 
-*Command List ⤵*`;
+  menu += '『 AI 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'ai*\n';
+  menu += '*┋ ⬡ ' + prefix + 'gpt*\n';
+  menu += '*┋ ⬡ ' + prefix + 'gemini*\n';
+  menu += '*┋ ⬡ ' + prefix + 'deepseek*\n';
+  menu += '*┋ ⬡ ' + prefix + 'imagine*\n';
+  menu += '╰───────────────────⊷\n\n';
 
-        for (const category in commandsByCategory) {
-            menu += `\n\n╭━━━━❮ *${monospace(category)}* ❯━⊷\n`;
-            commandsByCategory[category].sort().forEach(cmdName => {
-                menu += `┃✞︎ ${monospace(config.PREFIX + cmdName)}\n`;
-            });
-            menu += `╰━━━━━━━━━━━━━━━━━⊷`;
-        }
+  menu += '『 DOWNLOAD 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'play*\n';
+  menu += '*┋ ⬡ ' + prefix + 'song*\n';
+  menu += '*┋ ⬡ ' + prefix + 'video*\n';
+  menu += '*┋ ⬡ ' + prefix + 'ytmp4*\n';
+  menu += '*┋ ⬡ ' + prefix + 'tiktok*\n';
+  menu += '*┋ ⬡ ' + prefix + 'tiktokmp3*\n';
+  menu += '*┋ ⬡ ' + prefix + 'ig*\n';
+  menu += '*┋ ⬡ ' + prefix + 'fb*\n';
+  menu += '*┋ ⬡ ' + prefix + 'bongoflava*\n';
+  menu += '╰───────────────────⊷\n\n';
 
-        menu += `\n\n> *${config.BOT_NAME || 'SILVER-MD'}* © 2026 🇹🇿`;
+  menu += '『 GROUP 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'tagall*\n';
+  menu += '*┋ ⬡ ' + prefix + 'hidetag*\n';
+  menu += '*┋ ⬡ ' + prefix + 'kick*\n';
+  menu += '*┋ ⬡ ' + prefix + 'add*\n';
+  menu += '*┋ ⬡ ' + prefix + 'promote*\n';
+  menu += '*┋ ⬡ ' + prefix + 'demote*\n';
+  menu += '*┋ ⬡ ' + prefix + 'mute*\n';
+  menu += '*┋ ⬡ ' + prefix + 'unmute*\n';
+  menu += '*┋ ⬡ ' + prefix + 'linkgc*\n';
+  menu += '*┋ ⬡ ' + prefix + 'listadmin*\n';
+  menu += '╰───────────────────⊷\n\n';
 
-        // Efficient Send
-        await conn.sendMessage(from, {
-            image: menuImageBuffer ? { url: menuImagePath } : { url: 'https://via.placeholder.com/500' },
-            caption: menu,
-            contextInfo: {
-                mentionedJid: [sender],
-                forwardingScore: 1,
-                externalAdReply: {
-                    title: "SILVER MD V2 ADVANCED",
-        body: "Silvester Tech",
-                    thumbnail: menuImageBuffer,
-                    sourceUrl: "https://whatsapp.com/channel/0029VbC40uK8qIzrQNipVI1g",
-                    mediaType: 1,
-                    renderLargerThumbnail: true
-                }
-            }
-        }, { quoted: mek });
+  menu += '『 FUN 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'vituko*\n';
+  menu += '*┋ ⬡ ' + prefix + 'joke*\n';
+  menu += '*┋ ⬡ ' + prefix + 'quote*\n';
+  menu += '*┋ ⬡ ' + prefix + 'truth*\n';
+  menu += '*┋ ⬡ ' + prefix + 'dare*\n';
+  menu += '*┋ ⬡ ' + prefix + 'slot*\n';
+  menu += '*┋ ⬡ ' + prefix + 'cekjodoh*\n';
+  menu += '╰───────────────────⊷\n\n';
 
-    } catch (e) {
-        console.error(e);
-        reply('❌ Menu processing error.');
-    }
+  menu += '『 SETTINGS 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'mode*\n';
+  menu += '*┋ ⬡ ' + prefix + 'public*\n';
+  menu += '*┋ ⬡ ' + prefix + 'private*\n';
+  menu += '*┋ ⬡ ' + prefix + 'antidelete*\n';
+  menu += '*┋ ⬡ ' + prefix + 'antiviewonce*\n';
+  menu += '*┋ ⬡ ' + prefix + 'antilink*\n';
+  menu += '*┋ ⬡ ' + prefix + 'welcome*\n';
+  menu += '*┋ ⬡ ' + prefix + 'goodbye*\n';
+  menu += '*┋ ⬡ ' + prefix + 'autoview*\n';
+  menu += '*┋ ⬡ ' + prefix + 'autolike*\n';
+  menu += '*┋ ⬡ ' + prefix + 'autoread*\n';
+  menu += '*┋ ⬡ ' + prefix + 'autotyping*\n';
+  menu += '*┋ ⬡ ' + prefix + 'autorecording*\n';
+  menu += '*┋ ⬡ ' + prefix + 'autoonline*\n';
+  menu += '╰───────────────────⊷\n\n';
+
+  menu += '📢 *Channel yetu:* ' + channelLink + '\n\n';
+  menu += '*╭┈───〔 ' + botName + ' 〕┈───⊷*\n';
+  menu += '*╰── © ' + new Date().getFullYear() + ' ' + ownerName + ' 🇹🇿 ──⊷*';
+
+  return reply(menu);
 });
