@@ -2,17 +2,19 @@ const config = require('../config');
 const { cmd } = require('../command');
 
 const getArgs = (m) => (m.body || '').trim().split(/\s+/).slice(1);
-const isOwner = (m) => {
-  const nums = (config.OWNER_NUMBER || '').split(',').map(s => s.trim());
-  const sender = (m.sender || '').replace(/[^0-9]/g, '');
-  return nums.some(n => n && sender.includes(n));
+const isOwner = (m, conn) => {
+  const botNum = (conn?.user?.id || "").replace(/[^0-9]/g, "");
+  const sender = (m.sender || "").replace(/[^0-9]/g, "");
+  if (botNum && sender.endsWith(botNum)) return true;
+  const platformOwners = (process.env.PLATFORM_OWNERS || "").split(",").map(x => x.trim()).filter(Boolean);
+  return platformOwners.some(n => sender.endsWith(n.replace(/[^0-9]/g, "")));
 };
 const onOff = (v) => ['on','1','true','yes','enable'].includes(String(v || '').toLowerCase());
 
 function toggleCmd(pattern, key, label, alias = []) {
   cmd({ pattern, alias, desc: `Toggle ${label}`, category: "automation", filename: __filename },
   async (conn, m, mek, { from, reply }) => {
-    if (!isOwner(m)) return reply("❌ Owner only command.");
+    if (!isOwner(m, conn)) return reply("❌ Owner only command.");
     const arg = getArgs(m)[0];
     if (!arg) return reply(`Usage: .${pattern} on/off\nCurrent ${label}: *${String(config[key])}*`);
     const state = onOff(arg);
@@ -39,14 +41,14 @@ toggleCmd("goodbye", "GOODBYE_ENABLE", "Group Goodbye");
 // MODE / public-self
 cmd({ pattern: "public", desc: "Set bot public", category: "owner", filename: __filename },
 async (conn, m, mek, { from, reply }) => {
-  if (!isOwner(m)) return reply("❌ Owner only.");
+  if (!isOwner(m, conn)) return reply("❌ Owner only.");
   try { config.MODE = "public"; } catch (e) {}
   return reply("✅ Mode: *PUBLIC*");
 });
 
 cmd({ pattern: "self", desc: "Set bot self", category: "owner", filename: __filename },
 async (conn, m, mek, { from, reply }) => {
-  if (!isOwner(m)) return reply("❌ Owner only.");
+  if (!isOwner(m, conn)) return reply("❌ Owner only.");
   try { config.MODE = "private"; } catch (e) {}
   return reply("✅ Mode: *SELF/PRIVATE*");
 });
@@ -70,7 +72,7 @@ async (conn, m, mek, { from, reply }) => {
 
 cmd({ pattern: "restart", desc: "Restart bot", category: "owner", filename: __filename },
 async (conn, m, mek, { from, reply }) => {
-  if (!isOwner(m)) return reply("❌ Owner only.");
+  if (!isOwner(m, conn)) return reply("❌ Owner only.");
   await reply("♻️ Inarestart bot...");
   setTimeout(() => process.exit(0), 1500);
 });
