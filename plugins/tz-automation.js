@@ -18,7 +18,7 @@ function toggleCmd(pattern, key, label, alias = []) {
     const arg = getArgs(m)[0];
     if (!arg) return reply(`Usage: .${pattern} on/off\nCurrent ${label}: *${String(config[key])}*`);
     const state = onOff(arg);
-    try { config[key] = state; } catch (e) {}
+    try { config[key] = state ? 'true' : 'false'; } catch (e) {}
     return reply(`✅ ${label}: *${state ? 'ON' : 'OFF'}*`);
   });
 }

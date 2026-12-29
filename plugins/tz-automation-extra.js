@@ -27,7 +27,9 @@ async function toggleSetting(pattern, key, label, { conn, m, reply }) {
   const state = onOff(arg);
   const cur = await settings.load(num);
   cur[key] = state ? 'true' : 'false';
+  try { config[key] = cur[key]; } catch (e) {}
   await settings.save(num, cur);
+  if (conn.session) conn.session.settings = cur;
   return reply('✅ ' + label + ': ' + (state ? 'ON' : 'OFF'));
 }
 
