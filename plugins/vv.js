@@ -11,19 +11,20 @@ cmd({
 },
 async (conn, mek, m, { from, sender, reply }) => {
     try {
-        const quoted =
-            mek.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+        // Tafuta quoted message kwenye aina zote za Baileys v7
+        const ctx = mek.message?.extendedTextMessage?.contextInfo
+            || mek.message?.imageMessage?.contextInfo
+            || mek.message?.videoMessage?.contextInfo
+            || mek.message?.viewOnceMessageV2?.message?.imageMessage?.contextInfo
+            || mek.message?.viewOnceMessageV2?.message?.videoMessage?.contextInfo;
 
+        const quoted = ctx?.quotedMessage;
         if (!quoted) {
             return reply("❌ Reply to a *view-once image or video*.");
         }
 
-        // Handle view-once wrapper (Baileys v6+)
-        const viewOnceMsg =
-            quoted.viewOnceMessageV2 ||
-            quoted.viewOnceMessage ||
-            null;
-
+        // Chomoa mediaMessage kutoka aina zote
+        const viewOnceMsg = quoted.viewOnceMessageV2 || quoted.viewOnceMessage || null;
         const mediaMessage =
             viewOnceMsg?.message?.imageMessage ||
             viewOnceMsg?.message?.videoMessage ||
@@ -34,14 +35,14 @@ async (conn, mek, m, { from, sender, reply }) => {
             return reply("❌ Unsupported message type.");
         }
 
-        const isImage = !!mediaMessage.imageMessage || mediaMessage.mimetype?.startsWith("image");
-        const isVideo = !!mediaMessage.videoMessage || mediaMessage.mimetype?.startsWith("video");
+        const isImage = !!mediaMessage.imageMessage || String(mediaMessage.mimetype || '').startsWith('image');
+        const isVideo = !!mediaMessage.videoMessage || String(mediaMessage.mimetype || '').startsWith('video');
 
-        if (!mediaMessage.viewOnce) {
+        // Angalia viewOnce flag
+        if (!mediaMessage.viewOnce && !viewOnceMsg) {
             return reply("❌ This is not a view-once media.");
         }
 
-        // Ping-style reaction
         const reactionEmojis = ['🔥','⚡','🚀','💨','🎯','🎉','🌟','💥','👁️'];
         const reactEmoji = reactionEmojis[Math.floor(Math.random() * reactionEmojis.length)];
 
@@ -49,7 +50,6 @@ async (conn, mek, m, { from, sender, reply }) => {
             react: { text: reactEmoji, key: mek.key }
         });
 
-        // Download media
         const stream = await downloadContentFromMessage(
             mediaMessage,
             isImage ? "image" : "video"
@@ -60,19 +60,13 @@ async (conn, mek, m, { from, sender, reply }) => {
             buffer = Buffer.concat([buffer, chunk]);
         }
 
-        // Send revealed media (NOT view-once)
         await conn.sendMessage(from, {
             [isImage ? "image" : "video"]: buffer,
             caption: mediaMessage.caption || '',
             contextInfo: {
                 mentionedJid: [sender],
                 forwardingScore: 999,
-                isForwarded: true,
-                forwardedNewsletterMessageInfo: {
-                    newsletterJid: "120363414704592437@newsletter",
-                    newsletterName: "Freeezer XTR",
-                    serverMessageId: 143
-                }
+                isForwarded: true
             }
         }, { quoted: mek });
 
