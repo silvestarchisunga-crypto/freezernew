@@ -19,7 +19,7 @@ const onOff = (v) => ['on','1','true','yes','enable'].includes(String(v || '').t
 
 function toggleCmd(pattern, key, label, alias = []) {
   cmd({ pattern, alias, desc: `Toggle ${label}`, category: "automation", filename: __filename },
-  async (conn, m, mek, { from, reply }) => {
+  async (conn, mek, m, { from, reply }) => {
     if (!isOwner(m, conn)) return reply("❌ Owner wa session hii pekee.");
     const num = sessionNumber(conn);
     if (!num) return reply("❌ Session number haijapatikana.");
@@ -56,7 +56,7 @@ toggleCmd("goodbye", "GOODBYE_ENABLE", "Group Goodbye");
 
 // MODE / public-self (session-level)
 cmd({ pattern: "public", desc: "Set bot public", category: "owner", filename: __filename },
-async (conn, m, mek, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => {
   if (!isOwner(m, conn)) return reply("❌ Owner wa session hii pekee.");
   const num = sessionNumber(conn);
   const cur = await settings.load(num);
@@ -67,7 +67,7 @@ async (conn, m, mek, { from, reply }) => {
 });
 
 cmd({ pattern: "self", desc: "Set bot self", category: "owner", filename: __filename },
-async (conn, m, mek, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => {
   if (!isOwner(m, conn)) return reply("❌ Owner wa session hii pekee.");
   const num = sessionNumber(conn);
   const cur = await settings.load(num);
@@ -78,13 +78,13 @@ async (conn, m, mek, { from, reply }) => {
 });
 
 cmd({ pattern: "pair", desc: "Get pairing link", category: "owner", filename: __filename },
-async (conn, m, mek, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => {
   const url = process.env.APP_URL || "http://localhost:8000";
   return reply(`🔗 *SILVER MD Pairing Portal*\n${url}\n\nWeka namba yako bila + kupata 8-digit code.`);
 });
 
 cmd({ pattern: "listpair", desc: "List active sessions", category: "owner", filename: __filename },
-async (conn, m, mek, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => {
   try {
     const manager = require('../lib/session-manager');
     const summary = manager.summary ? manager.summary() : null;
@@ -105,7 +105,7 @@ async (conn, m, mek, { from, reply }) => {
 });
 
 cmd({ pattern: "restart", desc: "Restart bot", category: "owner", filename: __filename },
-async (conn, m, mek, { from, reply }) => {
+async (conn, mek, m, { from, reply }) => {
   if (!isOwner(m, conn)) return reply("❌ Owner wa session hii pekee.");
   await reply("♻️ Inarestart bot...");
   setTimeout(() => process.exit(0), 1500);

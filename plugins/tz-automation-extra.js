@@ -34,31 +34,31 @@ async function toggleSetting(pattern, key, label, { conn, m, reply }) {
 }
 
 cmd({ pattern: "autoview", desc: "Auto view status", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('autoview', 'AUTO_VIEW_STATUS', 'Auto View Status', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('autoview', 'AUTO_VIEW_STATUS', 'Auto View Status', { conn, m, reply }));
 
 cmd({ pattern: "autolike", desc: "Auto like status", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('autolike', 'AUTO_LIKE_STATUS', 'Auto Like Status', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('autolike', 'AUTO_LIKE_STATUS', 'Auto Like Status', { conn, m, reply }));
 
 cmd({ pattern: "autoread", desc: "Auto read messages", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('autoread', 'READ_MESSAGE', 'Auto Read', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('autoread', 'READ_MESSAGE', 'Auto Read', { conn, m, reply }));
 
 cmd({ pattern: "autotyping", desc: "Auto typing", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('autotyping', 'AUTO_TYPING', 'Auto Typing', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('autotyping', 'AUTO_TYPING', 'Auto Typing', { conn, m, reply }));
 
 cmd({ pattern: "autorecording", desc: "Auto recording", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('autorecording', 'AUTO_RECORDING', 'Auto Recording', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('autorecording', 'AUTO_RECORDING', 'Auto Recording', { conn, m, reply }));
 
 cmd({ pattern: "autoonline", alias: ["alwaysonline"], desc: "Always online", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('autoonline', 'ALWAYS_ONLINE', 'Always Online', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('autoonline', 'ALWAYS_ONLINE', 'Always Online', { conn, m, reply }));
 
 cmd({ pattern: "antiviewonce", desc: "Anti view once", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('antiviewonce', 'ANTI_VIEW_ONCE', 'Anti View Once', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('antiviewonce', 'ANTI_VIEW_ONCE', 'Anti View Once', { conn, m, reply }));
 
 cmd({ pattern: "antilink", desc: "Anti link", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('antilink', 'ANTI_LINK', 'Anti Link', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('antilink', 'ANTI_LINK', 'Anti Link', { conn, m, reply }));
 
 cmd({ pattern: "welcome", desc: "Welcome message", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('welcome', 'WELCOME_ENABLE', 'Welcome', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('welcome', 'WELCOME_ENABLE', 'Welcome', { conn, m, reply }));
 
 cmd({ pattern: "goodbye", desc: "Goodbye message", category: "settings", filename: __filename },
-  async (conn, m, mek, { from, reply }) => toggleSetting('goodbye', 'GOODBYE_ENABLE', 'Goodbye', { conn, m, reply }));
+  async (conn, mek, m, { from, reply }) => toggleSetting('goodbye', 'GOODBYE_ENABLE', 'Goodbye', { conn, m, reply }));

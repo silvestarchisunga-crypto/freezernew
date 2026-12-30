@@ -9,9 +9,10 @@ async (conn, mek, m, { from, sender, reply }) => {
       || mek.message?.videoMessage?.contextInfo;
     const quoted = ctx?.quotedMessage;
     if (!quoted) return reply("❌ Reply view-once kisha .vv");
-    const vo = quoted.viewOnceMessageV2 || quoted.viewOnceMessage || null;
+    const q = quoted.ephemeralMessage?.message || quoted;
+    const vo = q.viewOnceMessageV2 || q.viewOnceMessageV2Extension || q.viewOnceMessage || null;
     const media = vo?.message?.imageMessage || vo?.message?.videoMessage
-      || quoted.imageMessage || quoted.videoMessage;
+      || q.imageMessage || q.videoMessage;
     if (!media) return reply("❌ Hiyo si picha/video.");
     if (!media.viewOnce && !vo) return reply("❌ Hiyo si view-once.");
     const isImage = String(media.mimetype || '').startsWith('image');
