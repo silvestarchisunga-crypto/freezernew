@@ -6,8 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "check": "node scripts/check.js",
-    "dbtest": "node scripts/dbtest.js",
-    "postinstall": "node patch_newsletter.js"
+    "dbtest": "node scripts/dbtest.js"
   },
   "engines": {
     "node": ">=18"
