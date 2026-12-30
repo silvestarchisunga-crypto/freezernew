@@ -3,8 +3,8 @@ const { cmd } = require('../command');
 const settings = require('../lib/settings');
 
 const sessionNumber = (conn) => {
-  const s = conn?.session || conn;
-  return String(s?.number || conn?.user?.id || '').replace(/[^0-9]/g, '');
+  const uid = String(conn?.user?.id || conn?.session?.number || conn?.number || "").split(":")[0];
+  return uid.replace(/[^0-9]/g, "");
 };
 
 const isOwner = (m, conn) => {
