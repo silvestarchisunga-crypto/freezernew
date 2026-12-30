@@ -49,7 +49,21 @@ toggleCmd("autoreact", "AUTO_REACT", "Auto React");
 toggleCmd("autostatusreply", "AUTO_STATUS_REPLY", "Auto Reply Status");
 toggleCmd("antidelete", "ANTI_DELETE", "Anti Delete");
 toggleCmd("anticall", "ANTI_CALL", "Anti Call");
-toggleCmd("antilink", "ANTI_LINK", "Anti Link");
+cmd({ pattern: "antilink", desc: "Anti link: on (onyo 3 kisha kick) / kick / off", category: "automation", filename: __filename },
+async (conn, mek, m, { reply, args }) => {
+  if (!isOwner(m, conn)) return reply("❌ Owner wa session hii pekee.");
+  const num = sessionNumber(conn);
+  const cur = await settings.load(num);
+  const arg = String(args?.[0] || '').toLowerCase();
+  if (!arg) return reply(`Usage: .antilink on/kick/off\nCurrent: *${cur.ANTI_LINK === 'true' ? (cur.ANTI_LINK_MODE === 'kick' ? 'KICK' : 'ON (onyo 3)') : 'OFF'}*`);
+  if (arg === 'off') { cur.ANTI_LINK = 'false'; }
+  else if (arg === 'kick') { cur.ANTI_LINK = 'true'; cur.ANTI_LINK_MODE = 'kick'; }
+  else if (onOff(arg)) { cur.ANTI_LINK = 'true'; cur.ANTI_LINK_MODE = 'warn'; }
+  else return reply("Usage: .antilink on/kick/off");
+  await settings.save(num, cur);
+  if (conn.session) conn.session.settings = cur;
+  return reply(`✅ Anti Link: *${cur.ANTI_LINK === 'true' ? (cur.ANTI_LINK_MODE === 'kick' ? 'KICK papo hapo' : 'ON, onyo 3 kisha kick') : 'OFF'}*`);
+});
 toggleCmd("antispam", "ANTI_SPAM", "Anti Spam");
 toggleCmd("welcome", "WELCOME_ENABLE", "Group Welcome");
 toggleCmd("goodbye", "GOODBYE_ENABLE", "Group Goodbye");

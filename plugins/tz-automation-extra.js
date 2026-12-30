@@ -27,7 +27,6 @@ async function toggleSetting(pattern, key, label, { conn, m, reply }) {
   const state = onOff(arg);
   const cur = await settings.load(num);
   cur[key] = state ? 'true' : 'false';
-  try { config[key] = cur[key]; } catch (e) {}
   await settings.save(num, cur);
   if (conn.session) conn.session.settings = cur;
   return reply('✅ ' + label + ': ' + (state ? 'ON' : 'OFF'));
@@ -53,9 +52,6 @@ cmd({ pattern: "autoonline", alias: ["alwaysonline"], desc: "Always online", cat
 
 cmd({ pattern: "antiviewonce", desc: "Anti view once", category: "settings", filename: __filename },
   async (conn, mek, m, { from, reply }) => toggleSetting('antiviewonce', 'ANTI_VIEW_ONCE', 'Anti View Once', { conn, m, reply }));
-
-cmd({ pattern: "antilink", desc: "Anti link", category: "settings", filename: __filename },
-  async (conn, mek, m, { from, reply }) => toggleSetting('antilink', 'ANTI_LINK', 'Anti Link', { conn, m, reply }));
 
 cmd({ pattern: "welcome", desc: "Welcome message", category: "settings", filename: __filename },
   async (conn, mek, m, { from, reply }) => toggleSetting('welcome', 'WELCOME_ENABLE', 'Welcome', { conn, m, reply }));
