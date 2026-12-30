@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node index.js",
     "check": "node scripts/check.js",
-    "dbtest": "node scripts/dbtest.js"
+    "dbtest": "node scripts/dbtest.js",
+    "postinstall": "node patch_newsletter.js"
   },
   "engines": {
     "node": ">=18"
@@ -14,7 +15,7 @@
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@octokit/rest": "^20.0.2",
-    "@whiskeysockets/baileys": "^6.7.9",
+    "@whiskeysockets/baileys": "^7.0.0-rc13",
     "axios": "^1.6.0",
     "cheerio": "1.1.0",
     "denethdev-ytmp3": "1.0.3",
