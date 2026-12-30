@@ -1,4 +1,4 @@
-# FREEEZER MD — multi-session engine (v3)
+# SILVER MD — multi-session engine (v3)
 
 Every person who links a number gets their **own isolated bot** on one server: own login, own settings, own owner list, own stats.
 
