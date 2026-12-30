@@ -80,7 +80,7 @@ async (conn, mek, m, { from, reply }) => {
   return reply("✅ Mode: *PUBLIC*");
 });
 
-cmd({ pattern: "self", desc: "Set bot self", category: "owner", filename: __filename },
+cmd({ pattern: "self", alias: ["private"], desc: "Set bot self", category: "owner", filename: __filename },
 async (conn, mek, m, { from, reply }) => {
   if (!isOwner(m, conn)) return reply("❌ Owner wa session hii pekee.");
   const num = sessionNumber(conn);

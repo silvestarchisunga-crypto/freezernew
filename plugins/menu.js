@@ -100,6 +100,10 @@ cmd({
   menu += '*┋ ⬡ ' + prefix + 'autotyping*\n';
   menu += '*┋ ⬡ ' + prefix + 'autorecording*\n';
   menu += '*┋ ⬡ ' + prefix + 'autoonline*\n';
+  menu += '*┋ ⬡ ' + prefix + 'autoreact*\n';
+  menu += '*┋ ⬡ ' + prefix + 'antispam*\n';
+  menu += '*┋ ⬡ ' + prefix + 'anticall*\n';
+  menu += '*┋ ⬡ ' + prefix + 'autostatusreply*\n';
   menu += '╰───────────────────⊷\n\n';
 
   menu += '*╭┈───〔 ' + botName + ' 〕┈───⊷*\n';
