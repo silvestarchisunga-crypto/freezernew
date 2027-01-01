@@ -142,3 +142,20 @@ async (conn, m, mek, { from, reply }) => {
   const win = a === b && b === c;
   return reply(`🎰 ${a} | ${b} | ${c}\n${win ? "🎉 UMESHINDA!" : "😅 Jaribu tena."}`);
 });
+
+
+// ===== GROUP COUNT =====
+cmd({ pattern: "groupcount", alias: ["gcount", "members", "gmembers"], desc: "Count group members", category: "group", filename: __filename },
+async (conn, m, mek, { from, reply }) => {
+  if (!m.isGroup) return reply("❌ Group only command.");
+  try {
+    const meta = await conn.groupMetadata(from);
+    const total = meta.participants.length;
+    const admins = meta.participants.filter(p => p.admin).length;
+    const members = total - admins;
+    const name = meta.subject || "Group";
+    return reply(`👥 *${name}*\n\n📊 *Members:* ${total}\n👑 *Admins:* ${admins}\n👤 *Members:* ${members}`);
+  } catch (e) {
+    return reply("❌ Imeshindikana kupata idadi ya members: " + e.message);
+  }
+});

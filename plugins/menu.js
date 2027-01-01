@@ -71,6 +71,7 @@ cmd({
   menu += '*┋ ⬡ ' + prefix + 'unmute*\n';
   menu += '*┋ ⬡ ' + prefix + 'linkgc*\n';
   menu += '*┋ ⬡ ' + prefix + 'listadmin*\n';
+  menu += '*┋ ⬡ ' + prefix + 'groupcount*\n';
   menu += '╰───────────────────⊷\n\n';
 
   menu += '『 FUN 』\n';
