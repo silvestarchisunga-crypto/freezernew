@@ -147,14 +147,14 @@ footer{text-align:center;margin-top:16px;font-size:10.5px;color:#8292a6}
     <div class="footer-links">
       <a href="https://github.com/" target="_blank">GitHub</a>
       <a href="https://t.me/" target="_blank">Telegram</a>
-      <a href="https://wa.me/255745555542" target="_blank">Support</a>
+      <a href="https://wa.me/" target="_blank">Support</a>
     </div>
   </footer>
 </div>
 
-<a class="silver-wa-fab" href="https://wa.me/255745555542?text=Habari%20Silvester%20Tech%2C%20nahitaji%20msaada%20kwenye%20SILVER%20MD" target="_blank">
+<a class="silver-wa-fab" href="https://wa.me/?text=Habari%20Silvester%20Tech%2C%20nahitaji%20msaada%20kwenye%20SILVER%20MD" target="_blank">
   <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.4 1.8 6.3L4 29l7.9-1.7c1.8 1 3.9 1.6 6.1 1.6h.1c6.6 0 12-5.4 12-12S22.6 3 16 3z"/></svg>
-  <span>Msaada: 0745 555 542</span>
+  <span style="display:none">Support</span>
 </a>
 
 <div class="admin-modal" id="adminModal">
@@ -230,7 +230,7 @@ footer{text-align:center;margin-top:16px;font-size:10.5px;color:#8292a6}
     ]);
     pairBtn.disabled=false;pairBtn.textContent='🔗 Pair Now →';
     if(res.ok){const code=extractCode(res.data);if(code){renderCode(code);return;}}
-    codeStatus.textContent='Pairing failed. Contact WhatsApp 0745 555 542.';renderCode('');
+    codeStatus.textContent='Pairing failed. Contact WhatsApp .';renderCode('');
   });
   copyBtn.addEventListener('click',async()=>{
     if(!currentCode)return;
@@ -257,5 +257,253 @@ footer{text-align:center;margin-top:16px;font-size:10.5px;color:#8292a6}
   renderCode('');
 })();
 </script>
+
+<div id="silverDeploySection" style="max-width:520px;margin:20px auto;padding:16px;background:rgba(15,23,42,.8);border:1px solid rgba(255,255,255,.14);border-radius:16px;color:#e2e8f0;font-family:Inter,sans-serif">
+  <h3 style="font-size:16px;color:#34d399;margin-bottom:8px">Deploy kwa Session ID</h3>
+  <p style="font-size:12px;color:#94a3b8;margin-bottom:10px">Weka Session ID yako (mfano <code>SILVER~XXXXXXXX</code>) kuanzisha bot kwenye namba yako.</p>
+  <input id="deploySessionInput" type="text" placeholder="SILVER~XXXXXXXX" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#050807;color:#fff;font-size:13px;outline:none;margin-bottom:10px"/>
+  <button id="deployBtn" style="width:100%;padding:11px 12px;border:0;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#04100b;font-weight:800;font-size:13px;cursor:pointer">Deploy Bot</button>
+  <div id="deployResult" style="margin-top:10px;font-size:12px;color:#94a3b8;white-space:pre-wrap"></div>
+</div>
+
+
+<div id="silverAdminPanel" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);padding:14px;overflow-y:auto;font-family:Inter,sans-serif">
+  <div style="max-width:900px;margin:0 auto;background:#0b1210;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;color:#e2e8f0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="font-size:18px;color:#34d399">SILVER MD Admin</h2>
+      <button id="adminPanelClose" style="background:#334155;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    <input id="adminPanelToken" type="password" placeholder="ADMIN_TOKEN" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#050807;color:#fff;font-size:13px;margin-bottom:10px"/>
+    <button id="adminPanelLogin" style="padding:9px 12px;border:0;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);color:#04100b;font-weight:800;cursor:pointer;margin-right:6px">Login</button>
+    <button id="adminPanelRefresh" style="padding:9px 12px;border:0;border-radius:8px;background:#334155;color:#fff;font-weight:700;cursor:pointer;margin-right:6px">Refresh</button>
+    <div id="adminPanelOut" style="margin-top:12px;font-size:12px;color:#94a3b8;white-space:pre-wrap"></div>
+    <div id="adminPanelSessions" style="margin-top:14px"></div>
+    <div id="adminPanelLogs" style="margin-top:14px"></div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  const deployBtn = document.getElementById("deployBtn");
+  const deployInput = document.getElementById("deploySessionInput");
+  const deployResult = document.getElementById("deployResult");
+  if (deployBtn) {
+    deployBtn.onclick = async () => {
+      const sid = deployInput.value.trim();
+      if (!sid) { deployResult.textContent = "Weka Session ID kwanza."; return; }
+      deployResult.textContent = "Inadeploy...";
+      try {
+        const r = await fetch("/api/session/deploy", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId: sid })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+        deployResult.textContent = "Deploy imefanikiwa\nNamba: " + d.number + "\nSession: " + d.sessionId;
+      } catch (e) {
+        deployResult.textContent = "Error: " + e.message;
+      }
+    };
+  }
+
+  const panel = document.getElementById("silverAdminPanel");
+  const tokenInput = document.getElementById("adminPanelToken");
+  const out = document.getElementById("adminPanelOut");
+  const sessionsDiv = document.getElementById("adminPanelSessions");
+  const logsDiv = document.getElementById("adminPanelLogs");
+
+  function openAdmin() { if (panel) panel.style.display = "block"; }
+  function closeAdmin() { if (panel) panel.style.display = "none"; }
+  if (document.getElementById("adminPanelClose")) document.getElementById("adminPanelClose").onclick = closeAdmin;
+
+  if (new URLSearchParams(location.search).get("admin") === "1") openAdmin();
+
+  const logo = document.querySelector(".logo, .logo-wrap, img, svg");
+  if (logo) {
+    let clicks = 0, timer = null;
+    logo.addEventListener("click", () => {
+      clicks++;
+      clearTimeout(timer);
+      timer = setTimeout(() => { clicks = 0; }, 800);
+      if (clicks >= 3) { clicks = 0; openAdmin(); }
+    });
+  }
+
+  async function loadSessions() {
+    const token = tokenInput.value.trim();
+    if (!token) { out.textContent = "Weka ADMIN_TOKEN kwanza."; return; }
+    out.textContent = "Loading...";
+    try {
+      const r = await fetch("/api/admin/sessions", { headers: { "x-admin-token": token } });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      out.textContent = "Sessions: " + d.sessions.length + " | Online: " + d.onlineCount;
+      sessionsDiv.innerHTML = d.sessions.map(s => {
+        const exp = s.expired ? "EXPIRED" : (s.online ? "ONLINE" : "OFFLINE");
+        return '<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;margin:6px 0;font-size:12px">' +
+          '<b>' + s.number + '</b> - ' + exp + '<br/>' +
+          'Session ID: <code>' + s.sessionId + '</code><br/>' +
+          'Expires: ' + new Date(s.expiresAt).toLocaleString() + '<br/>' +
+          'Mode: ' + (s.mode || 'private') +
+          '<div style="margin-top:6px">' +
+          '<button onclick="window.__extend(\'' + s.sessionId + '\',7)" style="background:#10b981;color:#04100b;border:0;border-radius:6px;padding:4px 8px;font-weight:700;cursor:pointer;margin-right:4px">+7d</button>' +
+          '<button onclick="window.__extend(\'' + s.sessionId + '\',30)" style="background:#10b981;color:#04100b;border:0;border-radius:6px;padding:4px 8px;font-weight:700;cursor:pointer;margin-right:4px">+30d</button>' +
+          '<button onclick="window.__terminate(\'' + s.sessionId + '\')" style="background:#b91c1c;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-weight:700;cursor:pointer">Terminate</button>' +
+          '</div></div>';
+      }).join("");
+    } catch (e) {
+      out.textContent = "Error: " + e.message;
+    }
+  }
+
+  async function loadLogs() {
+    const token = tokenInput.value.trim();
+    if (!token) return;
+    try {
+      const r = await fetch("/api/admin/logs", { headers: { "x-admin-token": token } });
+      const d = await r.json();
+      logsDiv.innerHTML = "<h3 style=\"font-size:13px;color:#34d399;margin:8px 0\">Logs</h3>" +
+        d.logs.map(l => '<div style="font-size:11px;color:#94a3b8">' + new Date(l.createdAt).toLocaleString() + ' - ' + l.type + (l.number ? ' (' + l.number + ')' : '') + '</div>').join("");
+    } catch (e) {}
+  }
+
+  if (document.getElementById("adminPanelLogin")) {
+    document.getElementById("adminPanelLogin").onclick = () => { loadSessions(); loadLogs(); };
+  }
+  if (document.getElementById("adminPanelRefresh")) {
+    document.getElementById("adminPanelRefresh").onclick = () => { loadSessions(); loadLogs(); };
+  }
+
+  window.__extend = async (sessionId, days) => {
+    const token = tokenInput.value.trim();
+    if (!token) return;
+    try {
+      const r = await fetch("/api/admin/session/extend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-token": token },
+        body: JSON.stringify({ sessionId, days })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+      loadSessions();
+    } catch (e) { out.textContent = "Error: " + e.message; }
+  };
+
+  window.__terminate = async (sessionId) => {
+    const token = tokenInput.value.trim();
+    if (!token) return;
+    if (!confirm("Terminate " + sessionId + "?")) return;
+    try {
+      const r = await fetch("/api/admin/session/terminate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-token": token },
+        body: JSON.stringify({ sessionId })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+      loadSessions();
+    } catch (e) { out.textContent = "Error: " + e.message; }
+  };
+})();
+</script>
+
+
+<div id="silverAdminLogin" style="display:none;position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);padding:14px;overflow-y:auto;font-family:Inter,sans-serif">
+  <div style="max-width:420px;margin:40px auto;background:#0b1210;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;color:#e2e8f0">
+    <h2 style="font-size:18px;color:#34d399;margin-bottom:10px">Admin Login</h2>
+    <input id="adminLoginToken" type="password" placeholder="ADMIN_TOKEN" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#050807;color:#fff;font-size:13px;margin-bottom:10px"/>
+    <button id="adminLoginBtn" style="padding:10px 14px;border:0;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);color:#04100b;font-weight:800;cursor:pointer;margin-right:6px">Login</button>
+    <button id="adminLoginClose" style="padding:10px 14px;border:0;border-radius:8px;background:#334155;color:#fff;font-weight:700;cursor:pointer">Close</button>
+    <div id="adminLoginOut" style="margin-top:10px;font-size:12px;color:#94a3b8"></div>
+  </div>
+</div>
+
+<div id="silverFollowPopup" style="display:none;position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);padding:14px;font-family:Inter,sans-serif">
+  <div style="max-width:420px;margin:60px auto;background:#0b1210;border:1px solid rgba(52,211,153,.5);border-radius:18px;padding:20px;color:#e2e8f0;text-align:center;box-shadow:0 0 40px rgba(16,185,129,.25)">
+    <div style="font-size:40px;margin-bottom:8px">📢</div>
+    <h2 style="font-size:17px;color:#34d399;margin-bottom:8px">Follow Channel Yetu</h2>
+    <p style="font-size:12.5px;color:#94a3b8;line-height:1.5;margin-bottom:14px">Pata taarifa za SILVER MD, updates, na bot mpya kwenye channel yetu ya WhatsApp.</p>
+    <a id="followChannelBtn" href="https://whatsapp.com/channel/0029VbC40uK8qIzrQNipVI1g" target="_blank" rel="noopener" style="display:inline-block;width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#04100b;font-weight:900;font-size:14px;text-decoration:none;margin-bottom:8px">Follow Channel</a>
+    <button id="followPopupClose" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#cbd5e1;font-weight:700;cursor:pointer;font-size:12px">Baadaye</button>
+  </div>
+</div>
+
+
+<script>
+// __silverAdminInit
+(function(){
+  const loginModal = document.getElementById("silverAdminLogin");
+  const followPopup = document.getElementById("silverFollowPopup");
+  const tokenInput = document.getElementById("adminLoginToken");
+  const out = document.getElementById("adminLoginOut");
+
+  function openLogin(){ if(loginModal) loginModal.style.display = "block"; }
+  function closeLogin(){ if(loginModal) loginModal.style.display = "none"; }
+
+  if (document.getElementById("adminLoginClose")) document.getElementById("adminLoginClose").onclick = closeLogin;
+
+  // Trigger 1: ?admin=1
+  if (new URLSearchParams(location.search).get("admin") === "1") openLogin();
+
+  // Trigger 2: bonyeza logo mara 3
+  const logo = document.querySelector(".logo, .logo-wrap, img, svg");
+  if (logo) {
+    let clicks = 0, timer = null;
+    logo.addEventListener("click", () => {
+      clicks++;
+      clearTimeout(timer);
+      timer = setTimeout(() => { clicks = 0; }, 800);
+      if (clicks >= 3) { clicks = 0; openLogin(); }
+    });
+  }
+
+  // Admin login -> onyesha panel (kama ipo)
+  if (document.getElementById("adminLoginBtn")) {
+    document.getElementById("adminLoginBtn").onclick = () => {
+      const token = tokenInput.value.trim();
+      if (!token) { out.textContent = "Weka ADMIN_TOKEN kwanza."; return; }
+      // Hifadhi token kwenye sessionStorage kwa matumizi ya panel
+      sessionStorage.setItem("silver_admin_token", token);
+      closeLogin();
+      // Kama kuna admin panel ya awali, ionyeshe
+      const panel = document.getElementById("silverAdminPanel");
+      if (panel) {
+        panel.style.display = "block";
+        const panelToken = document.getElementById("adminPanelToken");
+        if (panelToken) panelToken.value = token;
+        const loginBtn = document.getElementById("adminPanelLogin");
+        if (loginBtn) loginBtn.click();
+      } else {
+        out.textContent = "Login imefanikiwa. Panel haipo bado.";
+      }
+    };
+  }
+
+  // Follow channel popup: onyesha kama mtumiaji hajafuata bado
+  function showFollowPopup(){
+    if (!followPopup) return;
+    if (localStorage.getItem("silver_followed_channel") === "1") return;
+    followPopup.style.display = "block";
+  }
+  if (document.getElementById("followPopupClose")) {
+    document.getElementById("followPopupClose").onclick = () => {
+      localStorage.setItem("silver_followed_channel", "1");
+      followPopup.style.display = "none";
+    };
+  }
+  if (document.getElementById("followChannelBtn")) {
+    document.getElementById("followChannelBtn").addEventListener("click", () => {
+      localStorage.setItem("silver_followed_channel", "1");
+      setTimeout(() => { followPopup.style.display = "none"; }, 500);
+    });
+  }
+
+  // Onyesha popup baada ya sekunde 3 kwenye page
+  setTimeout(showFollowPopup, 3000);
+})();
+</script>
+
 </body>
 </html>
