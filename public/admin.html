@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SILVER MD Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#050a08;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column}
+.login-overlay{position:fixed;inset:0;background:#050a08;display:flex;align-items:center;justify-content:center;z-index:9999;padding:14px}
+.login-box{width:100%;max-width:380px;background:#0b1210;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:22px}
+.login-box h2{color:#34d399;margin-bottom:12px;font-size:20px}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#050807;color:#fff;font-size:13px;outline:none;margin-bottom:10px}
+.btn{padding:10px 14px;border:0;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#04100b;font-weight:800;cursor:pointer;font-size:13px}
+.btn-dark{background:#1e293b;color:#e2e8f0}
+.btn-red{background:#b91c1c;color:#fff}
+.btn-gold{background:linear-gradient(135deg,#f5d061,#b8860b);color:#120d02}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:220px;background:#08100d;border-right:1px solid rgba(255,255,255,.08);padding:16px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.brand-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.brand-row b{font-size:16px;letter-spacing:1px}
+.nav-btn{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:0;background:transparent;color:#94a3b8;font-weight:700;font-size:13px;cursor:pointer;text-align:left}
+.nav-btn.active,.nav-btn:hover{background:rgba(16,185,129,.15);color:#34d399}
+.main{flex:1;padding:18px;overflow-x:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.search{padding:8px 12px;border-radius:10px;background:#0b1210;border:1px solid rgba(255,255,255,.12);color:#fff;width:240px}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(16,185,129,.15);border:1px solid rgba(52,211,153,.4);color:#34d399;font-size:12px;font-weight:800}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.stat-card{background:#0b1210;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.stat-card .lbl{font-size:11px;color:#94a3b8;text-transform:uppercase}
+.stat-card .val{font-size:26px;font-weight:900;margin-top:4px;color:#fff}
+.stat-card .sub{font-size:11px;color:#34d399;margin-top:4px}
+.grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:16px}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}.sidebar{display:none}}
+.panel{background:#0b1210;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.panel h3{font-size:14px;color:#f8fafc;margin-bottom:10px}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.bar-row .name{width:80px;color:#94a3b8}
+.bar-bg{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#10b981,#34d399);border-radius:99px}
+.table-wrap{background:#0b1210;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+th{color:#94a3b8;font-weight:700;font-size:11px;text-transform:uppercase}
+.badge{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800}
+.badge.online{background:rgba(16,185,129,.2);color:#34d399}
+.badge.offline{background:rgba(245,158,11,.2);color:#fbbf24}
+.badge.expired{background:rgba(239,68,68,.2);color:#f87171}
+.act-btn{padding:4px 7px;border-radius:6px;border:0;font-size:11px;font-weight:700;cursor:pointer;margin-right:3px}
+.chart-wrap{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:10px}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart-bar{width:100%;max-width:28px;background:linear-gradient(180deg,#34d399,#059669);border-radius:6px 6px 0 0;min-height:4px}
+.activity-item{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.activity-item small{color:#64748b;display:block}
+</style>
+</head>
+<body>
+
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-box">
+    <h2>🛡️ SILVER MD Admin</h2>
+    <input id="tokenInput" type="password" placeholder="Enter ADMIN_TOKEN"/>
+    <button class="btn" id="loginBtn" style="width:100%">Login</button>
+    <div id="loginErr" style="color:#f87171;font-size:12px;margin-top:8px"></div>
+  </div>
+</div>
+
+<div class="layout" id="appLayout" style="display:none">
+  <aside class="sidebar">
+    <div class="brand-row"><span>🟢</span><b>SILVER MD</b></div>
+    <button class="nav-btn active" onclick="showSection('dash')">📊 Dashboard</button>
+    <button class="nav-btn" onclick="showSection('sessions')">📱 Sessions</button>
+    <button class="nav-btn" onclick="showSection('logs')">📜 Live Logs</button>
+    <button class="nav-btn" onclick="showSection('broadcast')">📢 Broadcast</button>
+    <a class="nav-btn" href="/" target="_blank" style="text-decoration:none">🔗 Pairing Page</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 style="font-size:20px;font-weight:900">SILVER MD Admin</h1>
+        <div style="font-size:11px;color:#94a3b8">WhatsApp Bot Deployment System — Overview</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <input class="search" id="searchInput" placeholder="Search sessions, numbers..."/>
+        <span class="live-pill"><span>●</span> Live Online</span>
+      </div>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="sec-dash">
+      <div class="stats-row">
+        <div class="stat-card"><div class="lbl">Total Sessions</div><div class="val" id="stTotal">0</div><div class="sub">All time</div></div>
+        <div class="stat-card"><div class="lbl">Online Now</div><div class="val" id="stOnline" style="color:#34d399">0</div><div class="sub" id="stOnlinePct">0%</div></div>
+        <div class="stat-card"><div class="lbl">Paired Today</div><div class="val" id="stToday">0</div><div class="sub">Last 24h</div></div>
+        <div class="stat-card"><div class="lbl">Expiring in 3 Days</div><div class="val" id="stExpiring" style="color:#fbbf24">0</div><div class="sub">Needs renewal</div></div>
+        <div class="stat-card"><div class="lbl">Logged Out / Expired</div><div class="val" id="stExpired" style="color:#f87171">0</div><div class="sub">Inactive</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Pairings — Last 7 Days</h3>
+          <div class="chart-wrap" id="weeklyChart"></div>
+        </div>
+        <div class="panel">
+          <h3>Most Used Commands</h3>
+          <div id="topCommands"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSIONS SECTION -->
+    <section id="sec-sessions" style="display:none">
+      <div class="table-wrap">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+          <div style="font-weight:800">Sessions <span id="sessCount" style="color:#34d399"></span></div>
+          <div>
+            <button class="btn btn-dark" onclick="renderSessions('all')">All</button>
+            <button class="btn btn-dark" onclick="renderSessions('online')">Online</button>
+            <button class="btn btn-dark" onclick="renderSessions('offline')">Offline</button>
+            <button class="btn btn-dark" onclick="renderSessions('expired')">Expired</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Number</th><th>Status</th><th>Mode</th><th>Time Remaining</th><th>Last Seen</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="sessionsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LOGS SECTION -->
+    <section id="sec-logs" style="display:none">
+      <div class="panel">
+        <h3>Live Activity</h3>
+        <div id="logsList"></div>
+      </div>
+    </section>
+
+    <!-- BROADCAST SECTION -->
+    <section id="sec-broadcast" style="display:none">
+      <div class="panel" style="max-width:520px">
+        <h3>📢 Broadcast Message to Online Sessions</h3>
+        <textarea id="bcText" rows="4" placeholder="Type announcement..."></textarea>
+        <button class="btn" id="bcBtn">Send Broadcast</button>
+        <div id="bcOut" style="font-size:12px;margin-top:8px"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+let ADMIN_TOKEN = localStorage.getItem('silver_admin_token') || '';
+let allSessions = [];
+
+async function api(path, opts={}) {
+  const headers = Object.assign({'Content-Type':'application/json', 'x-admin-token': ADMIN_TOKEN}, opts.headers||{});
+  const r = await fetch(path, Object.assign({}, opts, {headers}));
+  const d = await r.json().catch(()=>({error:'Invalid JSON'}));
+  if (!r.ok) throw new Error(d.error || ('HTTP '+r.status));
+  return d;
+}
+
+document.getElementById('loginBtn').onclick = async () => {
+  const tok = document.getElementById('tokenInput').value.trim();
+  try {
+    const r = await fetch('/api/admin/login', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({token: tok})
+    });
+    if (!r.ok) throw new Error('Invalid token');
+    ADMIN_TOKEN = tok;
+    localStorage.setItem('silver_admin_token', tok);
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('appLayout').style.display = 'flex';
+    refreshAll();
+    setInterval(refreshAll, 5000);
+  } catch (e) {
+    document.getElementById('loginErr').textContent = e.message;
+  }
+};
+
+function showSection(name) {
+  ['dash','sessions','logs','broadcast'].forEach(s => {
+    document.getElementById('sec-'+s).style.display = (s===name) ? 'block' : 'none';
+  });
+}
+
+async function refreshAll() {
+  if (!ADMIN_TOKEN) return;
+  try {
+    const st = await api('/api/admin/stats');
+    renderStats(st.stats);
+    const se = await api('/api/admin/sessions');
+    allSessions = se.sessions;
+    renderSessions('all');
+    const lg = await api('/api/admin/logs?limit=30');
+    renderLogs(lg.logs);
+  } catch (e) {}
+}
+
+function renderStats(st) {
+  document.getElementById('stTotal').textContent = st.total;
+  document.getElementById('stOnline').textContent = st.online;
+  document.getElementById('stOnlinePct').textContent = st.total ? Math.round((st.online/st.total)*100) + '% of total' : '0%';
+  document.getElementById('stToday').textContent = st.pairedToday;
+  document.getElementById('stExpiring').textContent = st.expiringSoon;
+  document.getElementById('stExpired').textContent = st.loggedOut;
+
+  const max = Math.max(1, ...st.weeklyPairings.map(d=>d.count));
+  document.getElementById('weeklyChart').innerHTML = st.weeklyPairings.map(d => `
+    <div class="chart-col">
+      <div style="font-size:11px;color:#94a3b8">${d.count}</div>
+      <div class="chart-bar" style="height:${Math.round((d.count/max)*100)}%"></div>
+      <div style="font-size:10px;color:#64748b">${d.label}</div>
+    </div>
+  `).join('');
+
+  const cmdMax = Math.max(1, ...st.topCommands.map(c=>c.count));
+  document.getElementById('topCommands').innerHTML = st.topCommands.length ? st.topCommands.map(c => `
+    <div class="bar-row">
+      <span class="name">.${c.command}</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:${Math.round((c.count/cmdMax)*100)}%"></div></div>
+      <span>${c.count}</span>
+    </div>
+  `).join('') : '<div style="font-size:12px;color:#94a3b8">No commands logged yet</div>';
+}
+
+function fmtRemaining(ms) {
+  if (ms <= 0) return 'Expired';
+  const d = Math.floor(ms / 86400000);
+  const h = Math.floor((ms % 86400000) / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  return `${d}d ${h}h ${m}m`;
+}
+
+function renderSessions(filter) {
+  const search = (document.getElementById('searchInput').value || '').replace(/\D/g,'');
+  let list = allSessions.slice();
+  if (filter === 'online') list = list.filter(s => s.online && !s.expired);
+  if (filter === 'offline') list = list.filter(s => !s.online && !s.expired);
+  if (filter === 'expired') list = list.filter(s => s.expired);
+  if (search) list = list.filter(s => String(s.number).includes(search));
+
+  document.getElementById('sessCount').textContent = `(${list.length})`;
+  const body = document.getElementById('sessionsBody');
+  if (!list.length) {
+    body.innerHTML = '<tr><td colspan="6" style="color:#64748b">No sessions found</td></tr>';
+    return;
+  }
+  body.innerHTML = list.map(s => {
+    const badgeClass = s.expired ? 'expired' : (s.online ? 'online' : 'offline');
+    const statusText = s.expired ? 'EXPIRED' : (s.online ? 'ONLINE' : 'OFFLINE');
+    const lastSeen = s.lastSeen ? new Date(s.lastSeen).toLocaleTimeString() : '—';
+    return `<tr>
+      <td><b>+${s.number}</b></td>
+      <td><span class="badge ${badgeClass}">${statusText}</span></td>
+      <td>${s.mode || 'private'}</td>
+      <td>${fmtRemaining(s.remainingMs)}</td>
+      <td>${lastSeen}</td>
+      <td>
+        <button class="act-btn btn-gold" onclick="extendSess('${s.sessionId}',7)">+7d</button>
+        <button class="act-btn btn-gold" onclick="extendSess('${s.sessionId}',30)">+30d</button>
+        <button class="act-btn btn" onclick="reconnectSess('${s.sessionId}')">Reconnect</button>
+        <button class="act-btn btn-red" onclick="terminateSess('${s.sessionId}')">Terminate</button>
+        <button class="act-btn btn-dark" onclick="deleteSess('${s.sessionId}')">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function renderLogs(logs) {
+  document.getElementById('logsList').innerHTML = logs.map(l => `
+    <div class="activity-item">
+      <b style="color:#34d399">${l.type}</b> ${l.number ? '+'+l.number : ''}
+      <small>${new Date(l.createdAt).toLocaleString()}</small>
+    </div>
+  `).join('') || '<div style="color:#94a3b8;font-size:12px">No activity yet</div>';
+}
+
+window.extendSess = async (sessionId, days) => {
+  try { await api('/api/admin/session/extend', { method:'POST', body: JSON.stringify({sessionId, days}) }); refreshAll(); } catch(e){ alert(e.message); }
+};
+window.reconnectSess = async (sessionId) => {
+  try { await api('/api/admin/session/reconnect', { method:'POST', body: JSON.stringify({sessionId}) }); refreshAll(); } catch(e){ alert(e.message); }
+};
+window.terminateSess = async (sessionId) => {
+  if (!confirm('Terminate session?')) return;
+  try { await api('/api/admin/session/terminate', { method:'POST', body: JSON.stringify({sessionId}) }); refreshAll(); } catch(e){ alert(e.message); }
+};
+window.deleteSess = async (sessionId) => {
+  if (!confirm('Delete session permanently?')) return;
+  try { await api('/api/admin/session/' + encodeURIComponent(sessionId), { method:'DELETE' }); refreshAll(); } catch(e){ alert(e.message); }
+};
+
+document.getElementById('bcBtn').onclick = async () => {
+  const text = document.getElementById('bcText').value.trim();
+  const out = document.getElementById('bcOut');
+  if (!text) return out.textContent = 'Enter message';
+  out.textContent = 'Sending...';
+  try {
+    const d = await api('/api/admin/broadcast', { method:'POST', body: JSON.stringify({text}) });
+    out.textContent = '✅ Sent to ' + d.sent + ' online session(s)';
+  } catch(e) { out.textContent = '❌ ' + e.message; }
+};
+
+// Auto-login if token exists
+if (ADMIN_TOKEN) {
+  fetch('/api/admin/stats', { headers: {'x-admin-token': ADMIN_TOKEN} }).then(r => {
+    if (r.ok) {
+      document.getElementById('loginOverlay').style.display = 'none';
+      document.getElementById('appLayout').style.display = 'flex';
+      refreshAll();
+      setInterval(refreshAll, 5000);
+    }
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
