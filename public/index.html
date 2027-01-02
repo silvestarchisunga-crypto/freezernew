@@ -30,7 +30,7 @@ select option{background:#0b1210}
 .cc{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-weight:800;font-size:13px;color:#f1f5f9}
 .btn{width:100%;padding:13px;border:0;border-radius:12px;font-size:14.5px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#fff,#cbd5e1 35%,#64748b 55%,#e2e8f0 78%,#94a3b8);color:#05100b;box-shadow:0 8px 24px rgba(148,163,184,.25)}
 .btn:disabled{opacity:.6;cursor:wait}
-.code-box{margin-top:14px;padding:16px;border-radius:14px;border:1.5px dashed rgba(52,211,153,.5);background:rgba(16,185,129,.08);text-align:center;display:none}
+.code-box{margin-top:14px;padding:16px;border-radius:14px;border:1.5px dashed rgba(52,211,153,.5);background:rgba(16,185,129,.08);text-align:center;display:block}
 .code-box.show{display:block}
 .code-big{font-size:26px;font-weight:900;letter-spacing:5px;color:#ecfdf5;margin:8px 0}
 .sess-box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(5,10,8,.9);border:1px solid rgba(52,211,153,.4);display:none}
@@ -150,7 +150,7 @@ textarea.deploy-input{width:100%;min-height:88px;background:#050807;border:1px s
     $('#pairBtn').textContent = 'Requesting code...';
     $('#sessBox').classList.remove('show');
     try {
-      const r = await fetch("/api/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ number: num }) })
+      const r = await fetch("/api/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ number: num }) }) })
         .then(r => { if (!r.ok) return fetch("/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ number: num }) }); return r; })
       });
       const d = await r.json();
