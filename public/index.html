@@ -212,5 +212,74 @@ textarea.deploy-input{width:100%;min-height:88px;background:#050807;border:1px s
   $('#closePopup').onclick = () => { localStorage.setItem('silver_followed', '1'); $('#followPopup').classList.remove('open'); };
 })();
 </script>
+
+<script>
+(function(){
+  const pairBtn = document.getElementById("pairBtn");
+  const phoneInput = document.getElementById("phone");
+  const ccSelect = document.getElementById("cc");
+  const codeBig = document.getElementById("codeBig");
+  const copyCode = document.getElementById("copyCode");
+  const sessBox = document.getElementById("sessBox");
+  const sessIdText = document.getElementById("sessIdText");
+  const sessMeta = document.getElementById("sessMeta");
+
+  if (!pairBtn) return;
+
+  pairBtn.onclick = async () => {
+    let digits = (phoneInput.value || "").replace(/\D/g, "");
+    if (digits.startsWith("0")) digits = (ccSelect ? ccSelect.value : "255") + digits.slice(1);
+    if (digits.length < 10) { alert("Enter valid number with country code"); return; }
+
+    pairBtn.disabled = true;
+    pairBtn.textContent = "Requesting...";
+
+    try {
+      const r = await fetch("/api/pair", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ number: digits })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+
+      if (d.code) {
+        const formatted = String(d.code).replace(/(.{4})/g, "$1-").replace(/-$/, "");
+        if (codeBig) codeBig.textContent = formatted;
+      } else if (d.status) {
+        if (codeBig) codeBig.textContent = d.status;
+      }
+
+      // Poll for session ID
+      let tries = 0;
+      const timer = setInterval(async () => {
+        tries++;
+        try {
+          const sr = await fetch("/api/session/by-number/" + encodeURIComponent(digits));
+          const sd = await sr.json();
+          if (sd.session && sd.session.sessionId) {
+            if (sessIdText) sessIdText.textContent = sd.session.sessionId;
+            if (sessMeta) sessMeta.textContent = "Expires: " + new Date(sd.session.expiresAt).toLocaleString();
+            if (sessBox) sessBox.classList.add("show");
+            clearInterval(timer);
+          }
+        } catch (e) {}
+        if (tries > 20) clearInterval(timer);
+      }, 3000);
+
+    } catch (e) {
+      alert("Pairing failed: " + e.message);
+    } finally {
+      pairBtn.disabled = false;
+      pairBtn.textContent = "Get Pairing Code";
+    }
+  };
+
+  if (copyCode) copyCode.onclick = () => {
+    navigator.clipboard.writeText(codeBig.textContent).then(() => copyCode.textContent = "Copied!");
+  };
+})();
+</script>
+
 </body>
 </html>
