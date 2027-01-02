@@ -107,6 +107,115 @@ cmd({
   menu += '*┋ ⬡ ' + prefix + 'autostatusreply*\n';
   menu += '╰───────────────────⊷\n\n';
 
+  
+  menu += '『 OWNER 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'alive*\n';
+  menu += '*┋ ⬡ ' + prefix + 'owner*\n';
+  menu += '*┋ ⬡ ' + prefix + 'info*\n';
+  menu += '*┋ ⬡ ' + prefix + 'speed*\n';
+  menu += '*┋ ⬡ ' + prefix + 'donate*\n';
+  menu += '*┋ ⬡ ' + prefix + 'restart*\n';
+  menu += '*┋ ⬡ ' + prefix + 'pair*\n';
+  menu += '*┋ ⬡ ' + prefix + 'listpair*\n';
+  menu += '*┋ ⬡ ' + prefix + 'delpair*\n';
+  menu += '*┋ ⬡ ' + prefix + 'botname*\n';
+  menu += '*┋ ⬡ ' + prefix + 'ownername*\n';
+  menu += '*┋ ⬡ ' + prefix + 'prefix*\n';
+  menu += '*┋ ⬡ ' + prefix + 'broadcast*\n';
+  menu += '╰───────────────────⊷\n\n';
+
+  menu += '『 TOOLS 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'calc*\n';
+  menu += '*┋ ⬡ ' + prefix + 'weather*\n';
+  menu += '*┋ ⬡ ' + prefix + 'shortlink*\n';
+  menu += '*┋ ⬡ ' + prefix + 'ipinfo*\n';
+  menu += '*┋ ⬡ ' + prefix + 'whois*\n';
+  menu += '*┋ ⬡ ' + prefix + 'uuid*\n';
+  menu += '*┋ ⬡ ' + prefix + 'password*\n';
+  menu += '*┋ ⬡ ' + prefix + 'hash*\n';
+  menu += '*┋ ⬡ ' + prefix + 'base64*\n';
+  menu += '*┋ ⬡ ' + prefix + 'unbase64*\n';
+  menu += '*┋ ⬡ ' + prefix + 'translate*\n';
+  menu += '*┋ ⬡ ' + prefix + 'currency*\n';
+  menu += '*┋ ⬡ ' + prefix + 'news*\n';
+  menu += '*┋ ⬡ ' + prefix + 'tempmail*\n';
+  menu += '*┋ ⬡ ' + prefix + 'warn*\n';
+  menu += '*┋ ⬡ ' + prefix + 'del*\n';
+  menu += '*┋ ⬡ ' + prefix + 'edit*\n';
+  menu += '*┋ ⬡ ' + prefix + 'groupinfo*\n';
+  menu += '╰───────────────────⊷\n\n';
+
+  menu += '『 STICKER 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'sticker*\n';
+  menu += '*┋ ⬡ ' + prefix + 'toimg*\n';
+  menu += '*┋ ⬡ ' + prefix + 'take*\n';
+  menu += '*┋ ⬡ ' + prefix + 'attp*\n';
+  menu += '*┋ ⬡ ' + prefix + 'qc*\n';
+  menu += '*┋ ⬡ ' + prefix + 'brat*\n';
+  menu += '*┋ ⬡ ' + prefix + 'removebg*\n';
+  menu += '*┋ ⬡ ' + prefix + 'hd*\n';
+  menu += '*┋ ⬡ ' + prefix + 'tomp3*\n';
+  menu += '*┋ ⬡ ' + prefix + 'tts*\n';
+  menu += '*┋ ⬡ ' + prefix + 'ssweb*\n';
+  menu += '*┋ ⬡ ' + prefix + 'tourl*\n';
+  menu += '╰───────────────────⊷\n\n';
+
+  menu += '『 DOWNLOAD 2 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'apk*\n';
+  menu += '*┋ ⬡ ' + prefix + 'twitter*\n';
+  menu += '*┋ ⬡ ' + prefix + 'gdrive*\n';
+  menu += '*┋ ⬡ ' + prefix + 'spotify*\n';
+  menu += '*┋ ⬡ ' + prefix + 'mediafire*\n';
+  menu += '*┋ ⬡ ' + prefix + 'movie*\n';
+  menu += '*┋ ⬡ ' + prefix + 'save*\n';
+  menu += '*┋ ⬡ ' + prefix + 'status*\n';
+  menu += '╰───────────────────⊷\n\n';
+
+  menu += '『 AI 2 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'copilot*\n';
+  menu += '*┋ ⬡ ' + prefix + 'aisong*\n';
+  menu += '*┋ ⬡ ' + prefix + 'openai*\n';
+  menu += '*┋ ⬡ ' + prefix + 'ask*\n';
+  menu += '*┋ ⬡ ' + prefix + 'chatbot*\n';
+  menu += '*┋ ⬡ ' + prefix + 'summarize*\n';
+  menu += '*┋ ⬡ ' + prefix + 'aireset*\n';
+  menu += '╰───────────────────⊷\n\n';
+
+  menu += '『 ISLAMIC 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'ayah*\n';
+  menu += '*┋ ⬡ ' + prefix + 'hadith*\n';
+  menu += '*┋ ⬡ ' + prefix + 'quran*\n';
+  menu += '*┋ ⬡ ' + prefix + 'bible*\n';
+  menu += '╰───────────────────⊷\n\n';
+
+  menu += '『 FUN 2 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + '8ball*\n';
+  menu += '*┋ ⬡ ' + prefix + 'compliment*\n';
+  menu += '*┋ ⬡ ' + prefix + 'ship*\n';
+  menu += '*┋ ⬡ ' + prefix + 'truth2*\n';
+  menu += '*┋ ⬡ ' + prefix + 'dare2*\n';
+  menu += '*┋ ⬡ ' + prefix + 'flip*\n';
+  menu += '*┋ ⬡ ' + prefix + 'roll*\n';
+  menu += '*┋ ⬡ ' + prefix + 'fakta*\n';
+  menu += '*┋ ⬡ ' + prefix + 'suit*\n';
+  menu += '*┋ ⬡ ' + prefix + 'tictactoe*\n';
+  menu += '╰───────────────────⊷\n\n';
+
+  menu += '『 UTILITY 』\n';
+  menu += '╭───────────────────⊷\n';
+  menu += '*┋ ⬡ ' + prefix + 'time*\n';
+  menu += '*┋ ⬡ ' + prefix + 'date*\n';
+  menu += '*┋ ⬡ ' + prefix + 'binary*\n';
+  menu += '*┋ ⬡ ' + prefix + 'google*\n';
+  menu += '╰───────────────────⊷\n\n';
+
   menu += '*╭┈───〔 ' + botName + ' 〕┈───⊷*\n';
   menu += '*╰── © ' + new Date().getFullYear() + ' ' + ownerName + ' 🇹🇿 ──⊷*';
 
